@@ -63,6 +63,9 @@ figcaption{color:var(--soft);font-size:.95rem;margin-top:.6rem}
 pre{background:var(--ink);color:#fff;padding:1.4rem;overflow-x:auto;font-size:.95rem;line-height:1.6;margin:0 0 .6rem}
 .note{border:2px solid var(--ink);padding:1.4rem 1.6rem}.note p:last-child{margin:0}
 
+.sponsor{display:grid;grid-template-columns:220px 1fr;gap:2rem 4.5rem;align-items:center}
+.sponsor img{width:220px}
+
 .track{margin:2.2rem 0 0;padding:0;list-style:none;max-width:none;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
 .track>li{background:var(--mist);padding:1.4rem 1.5rem;border-left:4px solid var(--app)}
 .track>li{min-height:12.5rem}.track>li:nth-child(2){min-height:15rem}.track>li:nth-child(3){min-height:17.5rem}
@@ -88,11 +91,12 @@ details.q p{margin:.7rem 0 0}
   .menu nav{position:absolute;right:0;top:calc(100% + .5rem);background:#fff;border:2px solid var(--ink);padding:.5rem 0;width:15rem;z-index:5}
   .menu nav a{display:block;padding:.65rem 1.2rem}.top nav a[aria-current]{box-shadow:inset 4px 0 0 var(--blue)}
   .hero{padding-top:3rem}.hero .txt{padding-bottom:0}
-  .hero .wrap,.split,.two,.applist,.track{grid-template-columns:1fr}
+  .hero .wrap,.sponsor,.split,.two,.applist,.track{grid-template-columns:1fr}
   .hero .door{max-width:300px;margin-left:auto}
   section.band{padding:3.5rem 0}
   .rows>*{grid-template-columns:1fr}
   .track>li:nth-child(n){min-height:0;border-bottom:1px solid var(--line)}
+  .sponsor img{width:150px}
   pre{font-size:.8rem;padding:1.1rem}
   .apphead{padding:3rem 0}.apphead .wrap{grid-template-columns:1fr;gap:1.3rem}.apphead img{width:92px}
   .facts dl,.cols{grid-template-columns:1fr 1fr}.cols>div:first-child{grid-column:1/-1}

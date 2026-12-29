@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Sponsor from '../components/Sponsor.astro';
 import { apps } from '../apps';
 import { contact, nexus } from '../config';
 ---
@@ -52,8 +53,9 @@ import { contact, nexus } from '../config';
         <details class="q"><summary>¿Puedo usarlas ya como mi sistema principal?</summary><p>Aún no. Están en desarrollo y los resultados se deben comparar con su sistema actual, con las publicaciones oficiales y con su contador.</p></details>
         <details class="q"><summary>¿Necesito Odoo u otro programa?</summary><p>No. Son aplicaciones independientes: cada una funciona sola.</p></details>
         <details class="q"><summary>¿Puede un despacho o un consultor ofrecer servicios con ellas?</summary><p>Sí. La licencia permite el uso comercial. Quien distribuya las aplicaciones, o preste por internet una versión modificada, debe compartir también el código.</p></details>
-        <details class="q"><summary>¿Quién está detrás?</summary><p>CoreApps es una iniciativa de <a href={nexus('faq')}>Nexus Core</a>, consultoría mexicana de procesos y ERP. En <a href="/iniciativa/">La iniciativa</a> explicamos cómo se sostiene y cómo se decide.</p></details>
+        <details class="q"><summary>¿Quién está detrás?</summary><p>CoreApps es una iniciativa de <a href={nexus('faq')}>Nexus Core</a>, consultoría mexicana de procesos y ERP, que la patrocina y ofrece soporte comercial. En <a href="/iniciativa/">La iniciativa</a> explicamos cómo se sostiene y cómo se decide.</p></details>
       </div>
     </div>
   </section>
+  <Sponsor from="patrocinador-inicio" />
 </Base>

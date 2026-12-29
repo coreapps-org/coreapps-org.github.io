@@ -2,17 +2,17 @@
 import Base from '../layouts/Base.astro';
 import { contact, nexus } from '../config';
 ---
-<Base title="Soporte" description="Dónde pedir ayuda con las aplicaciones de CoreApps, con la comunidad o con un proveedor.">
+<Base title="Soporte" description="Ayuda de la comunidad, soporte comercial de Nexus Core, patrocinador de CoreApps, y otros proveedores.">
   <section class="band">
     <div class="wrap">
       <h1>Soporte</h1>
       <p class="lead">Puede usar las aplicaciones por su cuenta, con su proveedor de confianza o con el nuestro.</p>
       <div class="rows">
         <div><h3>Comunidad</h3><p>Los errores y las propuestas se atenderán en público, en el repositorio de cada aplicación, cuando se abra. Es gratuito y no garantiza un tiempo de respuesta.</p></div>
-        <div><h3>Servicios profesionales</h3><p><a href={nexus('soporte')}>Nexus Core</a>, que patrocina la iniciativa, ofrece puesta en marcha, integración con otros sistemas y soporte.</p></div>
+        <div><h3>Soporte comercial</h3><p><a href={nexus('soporte')}>Nexus Core</a>, patrocinador de CoreApps, ofrece puesta en marcha, capacitación, integración con otros sistemas y atención a su equipo, con contrato.</p></div>
         <div><h3>Otros proveedores</h3><p>Cualquier despacho o consultor puede dar servicio sobre CoreApps. Si es su caso, escríbanos: queremos publicar una lista abierta de proveedores.</p></div>
       </div>
-      <p class="actions"><a class="btn" href={contact('soporte')}>Escribirnos</a></p>
+      <p class="actions"><a class="btn" href={contact('soporte')}>Solicitar soporte comercial</a></p>
     </div>
   </section>
 </Base>

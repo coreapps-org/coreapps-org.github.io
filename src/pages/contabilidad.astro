@@ -1,4 +1,5 @@
 ---
+import Sponsor from '../components/Sponsor.astro';
 import Base from '../layouts/Base.astro';
 import AppHead from '../components/AppHead.astro';
 import Shot from '../components/Shot.astro';
@@ -28,4 +29,5 @@ import { app } from '../apps';
     </div>
   </section>
   <section class="band"><div class="wrap note"><h2>Antes de usarla</h2><p>ContaCore está en desarrollo y todavía no la ha validado un contador. Sirve para probar y opinar, no para presentar declaraciones.</p></div></section>
+  <Sponsor from="soporte-contacore" app="ContaCore" />
 </Base>
