@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { apps } from '../apps';
+import { apps, planned } from '../apps';
 ---
 <Base title="Aplicaciones" description="Catálogo de aplicaciones de CoreApps: NominaCore para nómina y ContaCore para contabilidad, con su estado y dónde funcionan.">
   <section class="band">
@@ -13,9 +13,10 @@ import { apps } from '../apps';
     </div>
   </section>
   <section class="band mist">
-    <div class="wrap split">
-      <h2>Las que podrían seguir</h2>
-      <div><p>Inventario y punto de venta son las siguientes que nos interesan. No hay desarrollo ni fecha: primero queremos que nómina y contabilidad estén en uso.</p><p>Si su empresa necesita otra cosa, <a href="/participar/">cuéntenos</a>.</p></div>
+    <div class="wrap">
+      <h2>Las que siguen</h2>
+      <p>Planeadas, todavía sin desarrollo ni fecha. Si su empresa necesita alguna, <a href="/participar/">cuéntenos</a>.</p>
+      <div class="rows">{planned.map((p) => <div><h3>{p.name}</h3><p><strong>{p.area}.</strong> {p.lead}</p></div>)}</div>
     </div>
   </section>
 </Base>

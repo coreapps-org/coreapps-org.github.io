@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { app } from '../apps';
+import { app, planned } from '../apps';
 const plan = [
   ['nominacore', ['Cálculo ordinario, especial y anual', 'Timbrado, cancelación y sustitución', 'Archivos para IDSE y SUA'], ['Preparar el código para publicarlo', 'Manual de usuario'], ['Primera versión con instaladores', 'Recibir cambios de la comunidad']],
   ['contacore', ['Pólizas desde los CFDI, bancos y activos', 'IVA, ISR, DIOT y contabilidad electrónica', 'Varios usuarios en red'], ['Revisión con un contador', 'Pruebas con datos reales de una empresa'], ['Un mes en paralelo con otro sistema, con las mismas cifras', 'Versión 1.0']],
 ] as const;
 ---
-<Base title="Hoja de ruta" description="Qué está hecho, en qué trabajamos y qué sigue en NominaCore y ContaCore.">
+<Base title="Hoja de ruta" description="Qué está hecho y qué sigue en NominaCore y ContaCore, y las próximas aplicaciones: almacén, comercial y punto de venta.">
   <section class="band">
     <div class="wrap">
       <h1>Hoja de ruta</h1>
@@ -20,5 +20,13 @@ const plan = [
         <ol class="track">{cols.map((c, i) => <li><h3>{['Hecho', 'Ahora', 'Después'][i]}</h3><ul>{c.map((t) => <li style="all:revert">{t}</li>)}</ul></li>)}</ol>
       </div>
     </section>); })}
+  <section class="band" id="planeadas" style="padding-top:0">
+    <div class="wrap">
+      <h2>Las que siguen</h2>
+      <p>Están planeadas, todavía sin desarrollo. Empezarán cuando nómina y contabilidad estén en uso, y el orden dependerá de lo que más haga falta.</p>
+      <div class="rows">{planned.map((p) => <div><h3>{p.name}</h3><p><strong>{p.area}.</strong> {p.lead}</p></div>)}</div>
+      <p class="actions"><a class="btn line" href="/participar/">Decirnos cuál necesita</a></p>
+    </div>
+  </section>
   <section class="band mist"><div class="wrap split"><h2>Cuándo se publica el código</h2><div><p>Los repositorios se abrirán en la organización de GitHub cuando cada aplicación tenga instrucciones para compilarla, una forma de reportar problemas de seguridad y su primera versión instalable.</p></div></div></section>
 </Base>
