@@ -1,0 +1,24 @@
+---
+import { app } from '../apps';
+import { contact } from '../config';
+const { id } = Astro.props;
+const a = app(id);
+---
+<section class="apphead" style={`--app:${a.color}`}>
+  <div class="wrap">
+    <img src={`/img/${id}-logo.png`} alt="" width="132" height="132" />
+    <div>
+      <h1>{a.name}</h1>
+      <p class="lead"><slot /></p>
+      <p class="actions"><a class="btn light" href={contact(id)}>Probarla y opinar</a><a class="btn ghost" href="/hoja-de-ruta/">Qué falta para publicarla</a></p>
+    </div>
+  </div>
+</section>
+<div class="wrap facts">
+  <dl>
+    <div><dt>Estado</dt><dd>En desarrollo, versión {a.version}</dd></div>
+    <div><dt>Funciona en</dt><dd>{a.platforms}</dd></div>
+    <div><dt>Licencia</dt><dd>AGPL 3.0 o posterior</dd></div>
+    <div><dt>Código</dt><dd>Aún no se publica</dd></div>
+  </dl>
+</div>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import AppHead from '../components/AppHead.astro';
+import Shot from '../components/Shot.astro';
+import { app } from '../apps';
+---
+<Base title="ContaCore: contabilidad de código abierto para México" description="Pólizas a partir de los CFDI, conciliación bancaria, IVA, ISR, DIOT y contabilidad electrónica, con una lista de lo que falta para cerrar el mes.">
+  <AppHead id="contacore">Lleva la contabilidad del mes, de los CFDI a la declaración, y dice qué falta para cerrarlo.</AppHead>
+  <section class="band"><div class="wrap"><Shot id="contacore" alt={app('contacore').shot} /></div></section>
+  <section class="band mist">
+    <div class="wrap split">
+      <h2>Sepa qué le falta para cerrar el mes</h2>
+      <div><p>Al abrirla aparecen los pendientes del cierre: CFDI sin póliza, movimientos del banco por conciliar, borradores y activos por depreciar. Cada uno lleva a la pantalla donde se resuelve.</p><p>Al lado, cómo va el mes: utilidad, ingresos, saldo en bancos e IVA por pagar.</p></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Qué hace</h2>
+      <div class="rows">
+        <div><h3>CFDI</h3><p>Trae los XML de un archivo o del SAT con la e.firma, propone la póliza y recuerda la cuenta de cada RFC.</p></div>
+        <div><h3>Contabilidad</h3><p>Varias empresas, catálogo configurable enlazado con el SAT, cierre mensual y anual, activos fijos y moneda extranjera.</p></div>
+        <div><h3>Bancos</h3><p>Lee el estado de cuenta en PDF, Excel o CSV, propone la conciliación y lleva lo que se debe y lo que le deben.</p></div>
+        <div><h3>Impuestos</h3><p>Papeles de trabajo de IVA, pagos provisionales y anual de ISR, y archivo de la DIOT.</p></div>
+        <div><h3>Contabilidad electrónica</h3><p>XML de catálogo, balanza, pólizas, auxiliares y folios.</p></div>
+        <div><h3>Reportes</h3><p>Balanza, libro diario y mayor, estados financieros, comparativos y presupuesto, en PDF y Excel.</p></div>
+        <div><h3>Trabajo en equipo</h3><p>Usuarios con un rol por empresa, bitácora e historia de cada póliza.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band"><div class="wrap note"><h2>Antes de usarla</h2><p>ContaCore está en desarrollo y todavía no la ha validado un contador. Sirve para probar y opinar, no para presentar declaraciones.</p></div></section>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { nexus } from '../config';
+---
+<Base title="La iniciativa" description="Por qué existe CoreApps, quién la patrocina, cómo se toman las decisiones y con qué licencias se publica.">
+  <section class="band">
+    <div class="wrap">
+      <h1>La iniciativa</h1>
+      <p class="lead">CoreApps existe para que más empresas mexicanas tengan acceso a buen software, y para devolverle a la comunidad de código abierto parte de lo que nos ha dado.</p>
+    </div>
+  </section>
+  <section class="band mist"><div class="wrap split"><h2>Por qué</h2><div><p>En México, una empresa pequeña cumple casi las mismas obligaciones de nómina y contabilidad que una grande, con mucho menos presupuesto. Las licencias se pagan cada año, por usuario o por empresa, y a veces son simplemente impagables.</p><p>El software libre ya resolvió ese problema en servidores, navegadores y oficinas. Falta en las tareas que dependen de las leyes de cada país.</p></div></div></section>
+  <section class="band"><div class="wrap split"><h2>Quién la sostiene</h2><div><p><a href={nexus('iniciativa')}>Nexus Core</a>, consultoría de procesos y ERP en Guadalajara, patrocina CoreApps y desarrolla sus primeras aplicaciones. CoreApps no es una asociación ni una fundación, y no recibe donativos.</p></div></div></section>
+  <section class="band" id="decisiones" style="padding-top:0"><div class="wrap split"><h2>Cómo se decide</h2><div><p>Por ahora decide Nexus Core, y publica el rumbo en la <a href="/hoja-de-ruta/">hoja de ruta</a>. Conforme se sumen colaboradores constantes, las reglas para decidir y para aceptar cambios se escribirán y se discutirán en público.</p></div></div></section>
+  <section class="band mist" id="licencias"><div class="wrap"><h2>Licencias y marca</h2><div class="rows">
+    <div><h3>Las aplicaciones</h3><p><a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL 3.0 o posterior</a>. Se pueden usar, estudiar, modificar y distribuir, también con fines comerciales. Quien las distribuya, o preste por internet una versión modificada, debe compartir también el código.</p></div>
+    <div><h3>Nombres y logotipos</h3><p>La licencia cubre el código, no la marca. Puede decir que usa o da servicio a NominaCore o ContaCore; una versión modificada debe llevar otro nombre.</p></div>
+  </div></div></section>
+</Base>

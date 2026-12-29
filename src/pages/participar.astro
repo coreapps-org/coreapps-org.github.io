@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, GITHUB } from '../config';
+---
+<Base title="Participar" description="Cómo ayudar a CoreApps: probar las aplicaciones, revisar cálculos, documentar o programar.">
+  <section class="band">
+    <div class="wrap">
+      <h1>Participar</h1>
+      <p class="lead">No hace falta programar. Lo que más necesita hoy el proyecto son personas que conozcan la nómina y la contabilidad de una empresa.</p>
+      <div class="rows">
+        <div><h3>Empresas</h3><p>Pruebe una aplicación en paralelo con su sistema actual y díganos en qué no coinciden.</p></div>
+        <div><h3>Contadores y noministas</h3><p>Revise un cálculo, un papel de trabajo o un criterio fiscal. Un caso bien explicado vale más que una lista de funciones.</p></div>
+        <div><h3>Programadores</h3><p>Las dos aplicaciones están escritas en Rust, con interfaz en React. Al abrirse los repositorios podrá proponer cambios; mientras tanto, escríbanos si le interesa colaborar.</p></div>
+        <div><h3>Quien escribe o enseña</h3><p>Guías, traducciones y materiales para que otros aprendan a usarlas.</p></div>
+      </div>
+      <p class="actions"><a class="btn" href={contact('participar')}>Quiero participar</a><a class="btn line" href={GITHUB}>Ver la organización en GitHub</a></p>
+    </div>
+  </section>
+  <section class="band mist">
+    <div class="wrap split">
+      <h2>Cuide la información</h2>
+      <div><p>No envíe datos reales de trabajadores o clientes, ni certificados o contraseñas. Para explicar un error basta un ejemplo con cifras inventadas: el periodo, la regla y el resultado que esperaba.</p><p>Si encuentra un problema de seguridad, avísenos por el <a href={contact('seguridad')}>formulario de contacto</a> antes de publicarlo.</p></div>
+    </div>
+  </section>
+</Base>

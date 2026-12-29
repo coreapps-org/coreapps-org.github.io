@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { app } from '../apps';
+const plan = [
+  ['nominacore', ['Cálculo ordinario, especial y anual', 'Timbrado, cancelación y sustitución', 'Archivos para IDSE y SUA'], ['Preparar el código para publicarlo', 'Manual de usuario'], ['Primera versión con instaladores', 'Recibir cambios de la comunidad']],
+  ['contacore', ['Pólizas desde los CFDI, bancos y activos', 'IVA, ISR, DIOT y contabilidad electrónica', 'Varios usuarios en red'], ['Revisión con un contador', 'Pruebas con datos reales de una empresa'], ['Un mes en paralelo con otro sistema, con las mismas cifras', 'Versión 1.0']],
+] as const;
+---
+<Base title="Hoja de ruta" description="Qué está hecho, en qué trabajamos y qué sigue en NominaCore y ContaCore.">
+  <section class="band">
+    <div class="wrap">
+      <h1>Hoja de ruta</h1>
+      <p class="lead">Qué está hecho, en qué trabajamos y qué sigue. No damos fechas: una versión sale cuando sus cifras se comprobaron.</p>
+    </div>
+  </section>
+  {plan.map(([id, ...cols]) => { const a = app(id); return (
+    <section class="band" style={`padding-top:0;--app:${a.color}`}>
+      <div class="wrap">
+        <h2><a href={a.url} style="color:var(--app)">{a.name}</a></h2>
+        <ol class="track">{cols.map((c, i) => <li><h3>{['Hecho', 'Ahora', 'Después'][i]}</h3><ul>{c.map((t) => <li style="all:revert">{t}</li>)}</ul></li>)}</ol>
+      </div>
+    </section>); })}
+  <section class="band mist"><div class="wrap split"><h2>Cuándo se publica el código</h2><div><p>Los repositorios se abrirán en la organización de GitHub cuando cada aplicación tenga instrucciones para compilarla, una forma de reportar problemas de seguridad y su primera versión instalable.</p></div></div></section>
+</Base>

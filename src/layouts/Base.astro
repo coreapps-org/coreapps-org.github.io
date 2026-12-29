@@ -1,0 +1,56 @@
+---
+import '@fontsource-variable/figtree';
+import '../styles/site.css';
+import { SITE, indexable, PLAUSIBLE_SRC, GITHUB, nexus, contact } from '../config';
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const full = path === '/' ? title : `${title} | CoreApps`;
+const nav = [['/aplicaciones/', 'Aplicaciones'], ['/hoja-de-ruta/', 'Hoja de ruta'], ['/participar/', 'Participar'], ['/soporte/', 'Soporte'], ['/iniciativa/', 'La iniciativa']];
+const inApps = ['/nomina/', '/contabilidad/'].includes(path);
+const current = (u: string) => (u === path || (u === '/aplicaciones/' && inApps) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(path, SITE).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#021744" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="CoreApps" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, SITE).href} />
+    <meta property="og:image" content={new URL('/og.png', SITE).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {PLAUSIBLE_SRC && <script is:inline async src={PLAUSIBLE_SRC}></script>}
+    {PLAUSIBLE_SRC && <script is:inline>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>}
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="40" height="40" /><img src="/img/coreapps-wordmark.png" alt="CoreApps" width="130" height="28" /></a>
+        <details class="menu">
+          <summary>Menú</summary>
+          <nav aria-label="Principal">{nav.map(([u, t]) => <a href={u} aria-current={current(u)}>{t}</a>)}<a href={GITHUB}>GitHub</a></nav>
+        </details>
+        <nav class="wide" aria-label="Principal">{nav.map(([u, t]) => <a href={u} aria-current={current(u)}>{t}</a>)}<a href={GITHUB}>GitHub</a></nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="foot">
+      <div class="wrap cols">
+        <div><p class="foot-lead">Software libre para las pymes mexicanas.</p><p>Patrocinado por <a href={nexus('pie')}>Nexus Core</a>.</p></div>
+        <div><h2>Aplicaciones</h2><a href="/nomina/">NominaCore</a><a href="/contabilidad/">ContaCore</a><a href="/hoja-de-ruta/">Hoja de ruta</a></div>
+        <div><h2>Comunidad</h2><a href="/participar/">Participar</a><a href={GITHUB}>GitHub</a><a href="/soporte/">Soporte</a></div>
+        <div><h2>La iniciativa</h2><a href="/iniciativa/">Quiénes somos</a><a href="/iniciativa/#licencias">Licencias y marca</a><a href="/privacidad/">Privacidad</a><a href={contact('pie')}>Contacto</a></div>
+      </div>
+    </footer>
+  </body>
+</html>

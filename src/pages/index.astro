@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { apps } from '../apps';
+import { contact, nexus } from '../config';
+---
+<Base title="CoreApps: software libre para las pymes mexicanas" description="Aplicaciones de código abierto para administrar una empresa en México. Las primeras son NominaCore, de nómina, y ContaCore, de contabilidad.">
+  <section class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <h1>Software libre para las pymes mexicanas</h1>
+        <p class="lead">La tecnología para administrar una empresa no debería estar reservada a quien puede pagar grandes licencias. CoreApps reúne aplicaciones de código abierto hechas para las reglas de México.</p>
+        <p class="actions"><a class="btn" href="/aplicaciones/">Ver las aplicaciones</a><a class="btn line" href="/participar/">Participar</a></p>
+      </div>
+      <svg class="door" viewBox="503 311 247 359" aria-hidden="true"><path fill="#003ffa" d="M503 397 749 311V670H700V376L548 428V636L503 670Z"/><path fill="#021744" d="M503 670 548 636H583V597H639V557H700V670Z"/></svg>
+    </div>
+  </section>
+  <section class="band sloped">
+    <div class="wrap">
+      <h2>Empezamos por lo que toda empresa tiene que cumplir</h2>
+      <p class="lead">Nómina y contabilidad son obligatorias, cambian cada año y suelen depender de programas que se pagan por usuario o por empresa.</p>
+      <div class="applist">
+        {apps.map((a) => <a class="appcard" href={a.url} style={`--app:${a.color}`}><img src={`/img/${a.id}-logo.png`} alt="" width="92" height="92" /><h3>{a.name}</h3><p>{a.lead}</p><p>En desarrollo, versión {a.version}</p><span class="go">Conocer {a.name}</span></a>)}
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>A qué nos comprometemos</h2>
+      <div class="rows">
+        <div><h3>Código abierto</h3><p>Cada aplicación se publica completa, con licencia AGPL. No hay una edición gratuita recortada y otra de pago.</p></div>
+        <div><h3>Sus datos son suyos</h3><p>Las aplicaciones corren en su equipo o en su servidor, y la información se puede exportar.</p></div>
+        <div><h3>Cálculos a la vista</h3><p>Un importe de nómina o de impuestos se tiene que poder explicar: de dónde salió y con qué regla.</p></div>
+        <div><h3>Decir lo que falta</h3><p>Publicamos qué está probado y qué no, para que nadie pague una nómina con algo que aún se está revisando.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band mist">
+    <div class="wrap split">
+      <h2>Todavía no se pueden descargar. Ya se puede ayudar.</h2>
+      <div>
+        <p>Estamos preparando la publicación del código. Mientras tanto, queremos comparar los resultados con los de empresas reales y con la opinión de contadores.</p>
+        <p>Si lleva una nómina o una contabilidad y quiere probarlas con nosotros, o si programa y le interesa el proyecto, este es el momento en que más sirve su opinión.</p>
+        <p class="actions"><a class="btn" href={contact('inicio')}>Escribirnos</a><a class="btn line" href="/hoja-de-ruta/">Ver la hoja de ruta</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        <details class="q"><summary>¿De verdad son gratuitas?</summary><p>El software no tiene costo de licencia. Puede haber otros gastos: el timbrado con un PAC, un servidor si lo necesita, o la implementación y el soporte si decide contratarlos.</p></details>
+        <details class="q"><summary>¿Puedo usarlas ya como mi sistema principal?</summary><p>Aún no. Están en desarrollo y los resultados se deben comparar con su sistema actual, con las publicaciones oficiales y con su contador.</p></details>
+        <details class="q"><summary>¿Necesito Odoo u otro programa?</summary><p>No. Son aplicaciones independientes: cada una funciona sola.</p></details>
+        <details class="q"><summary>¿Puede un despacho o un consultor ofrecer servicios con ellas?</summary><p>Sí. La licencia permite el uso comercial. Quien distribuya las aplicaciones, o preste por internet una versión modificada, debe compartir también el código.</p></details>
+        <details class="q"><summary>¿Quién está detrás?</summary><p>CoreApps es una iniciativa de <a href={nexus('faq')}>Nexus Core</a>, consultoría mexicana de procesos y ERP. En <a href="/iniciativa/">La iniciativa</a> explicamos cómo se sostiene y cómo se decide.</p></details>
+      </div>
+    </div>
+  </section>
+</Base>

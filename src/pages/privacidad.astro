@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { PLAUSIBLE_SRC, nexus } from '../config';
+---
+<Base title="Privacidad" description="Qué información recoge este sitio.">
+  <section class="band"><div class="wrap">
+    <h1>Privacidad</h1>
+    <p>Este sitio no usa cookies, no muestra anuncios y no tiene formularios propios.</p>
+    {PLAUSIBLE_SRC && <p>Contamos las visitas con Plausible, instalado en un servidor de Nexus Core. Registra la página, el sitio de procedencia, el país y el tipo de dispositivo, sin identificar a la persona.</p>}
+    <p>El sitio está alojado en GitHub Pages, que puede registrar direcciones IP por seguridad según su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>.</p>
+    <p>El botón de contacto lleva al formulario de <a href={nexus('privacidad')}>Nexus Core</a>, donde aplica su <a href="https://nxscore.mx/privacy">aviso de privacidad</a>.</p>
+  </div></section>
+</Base>
