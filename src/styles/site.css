@@ -26,7 +26,7 @@ a{color:var(--blue);text-underline-offset:.18em}
 .top nav a{color:var(--ink);text-decoration:none;font-weight:550}
 .top nav a:hover{color:var(--blue)}
 .top nav a[aria-current]{box-shadow:0 3px 0 var(--blue)}
-.wide{display:flex;gap:1.7rem}
+.wide{display:flex;gap:1.7rem;align-items:center}.wide .gh{display:flex}
 .menu{display:none}
 
 .hero{padding:5.5rem 0;overflow:hidden}
