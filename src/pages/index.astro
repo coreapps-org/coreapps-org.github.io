@@ -3,15 +3,15 @@ import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
 import NewsList from '../components/NewsList.astro';
 import { byStatus } from '../apps';
-import { contact, nexus } from '../config';
+import { contact, nexus, SLOGAN } from '../config';
 import { news } from '../news';
 const latest = (await news()).slice(0, 2);
 ---
-<Base title="CoreApps: software libre para los negocios mexicanos" description="Iniciativa de software libre para microempresas, pequeños negocios y pymes de México. Empieza con NominaCore, de nómina, y ContaCore, de contabilidad.">
+<Base title={`CoreApps: ${SLOGAN}`} description="Iniciativa de software libre para microempresas, pequeños negocios y pymes de México. Empieza con NominaCore, de nómina, y ContaCore, de contabilidad.">
   <section class="hero">
     <div class="wrap">
       <div class="txt">
-        <h1>Software libre para los negocios mexicanos</h1>
+        <h1>{SLOGAN}</h1>
         <p class="lead">Una microempresa también necesita saber si pagó bien una nómina, qué tiene en el almacén y quién le debe. CoreApps reúne aplicaciones de código abierto para quienes hoy lo resuelven con Excel, a mano o con programas fuera de su alcance.</p>
         <p class="actions"><a class="btn" href="/aplicaciones/">Ver las aplicaciones</a><a class="btn line" href="/participar/">Participar</a></p>
       </div>
@@ -44,7 +44,7 @@ const latest = (await news()).slice(0, 2);
       <h2>Todavía no se pueden descargar. Ya se puede ayudar.</h2>
       <div>
         <p>Estamos preparando la publicación del código. Mientras tanto, queremos comparar los resultados con los de empresas reales y con la opinión de contadores.</p>
-        <p>Si lleva una nómina o una contabilidad, aunque sea en Excel, o si programa y le interesa el proyecto, este es el momento en que más sirve su opinión.</p>
+        <p>Buscamos microempresas y pequeños negocios, contadores, noministas, especialistas fiscales, consultores y desarrolladores. No importa si hoy lleva todo en Excel.</p>
         <p class="actions"><a class="btn" href="/participar/#piloto">Ser usuario piloto</a><a class="btn line" href="/participar/#codigo">Contribuir al código</a></p>
       </div>
     </div>

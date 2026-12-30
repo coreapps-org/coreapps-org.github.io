@@ -5,17 +5,21 @@ import { join } from 'node:path';
 const root = 'dist';
 const pages = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => f.replaceAll('\\', '/'));
 const html = new Map(pages.map((f) => [`/${f.replace(/index\.html$/, '')}`, readFileSync(join(root, f), 'utf8')]));
+const site = html.get('/').match(/rel="canonical" href="(https:\/\/[^/]+)/)[1];
 const errors = [], titles = new Map(), descriptions = new Map();
 
 for (const [url, text] of html) {
   const fail = (m) => errors.push(`${url}: ${m}`);
   const targets = [...text.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
   for (const m of text.matchAll(/\ssrcset="([^"]*)"/g)) targets.push(...m[1].split(',').map((s) => s.trim().split(' ')[0]));
-  for (const t of targets) {
+  targets.push(...[...text.matchAll(/<meta property="og:(?:url|image)" content="([^"]*)"/g)].map((m) => m[1]));
+  for (const raw of targets) {
+    const t = raw.startsWith(`${site}/`) ? raw.slice(site.length) : raw;
     if (!t) { fail('enlace vacío'); continue; }
     if (/^(https?:|mailto:|data:)/.test(t)) continue;
     const [path, hash] = t.split('#');
     const page = path || url;
+    if (url === '/404.html' && page === '/404/') continue;
     if (html.has(page)) { if (hash && !html.get(page).includes(`id="${hash}"`)) fail(`no existe el ancla ${t}`); }
     else if (page.endsWith('/') || !existsSync(join(root, page))) fail(`no existe ${t}`);
   }
@@ -27,5 +31,7 @@ for (const [url, text] of html) {
     if (!v) fail(`sin ${what}`); else if (seen.has(v)) fail(`${what} repetido con ${seen.get(v)}`); else seen.set(v, url);
   }
 }
+const rss = readFileSync(join(root, 'rss.xml'), 'utf8');
+for (const [, l] of rss.matchAll(/<link>(.*?)<\/link>/g)) if (!html.has(l.replace(site, ''))) errors.push(`rss.xml: no existe ${l}`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`${html.size} páginas revisadas, sin problemas`);

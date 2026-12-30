@@ -1,18 +1,19 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { news, day } from '../../news';
+import { news, day, iso } from '../../news';
 export const getStaticPaths = async () => (await news()).map((n) => ({ params: { id: n.id }, props: { n } }));
 const { n } = Astro.props;
 const { Content } = await render(n);
 ---
-<Base title={n.data.title} description={n.data.summary} published={n.data.date}>
+<Base title={n.data.title} description={n.data.summary} post={n.data}>
   <section class="band">
     <article class="wrap"><div class="post">
-      <p>{n.data.kind}, <time datetime={n.data.date.toISOString().slice(0, 10)}>{day(n.data.date)}</time></p>
+      <p>{n.data.kind}. Publicado el <time datetime={iso(n.data.date)}>{day(n.data.date)}</time> por {n.data.author}{n.data.updated && <>. Actualizado el <time datetime={iso(n.data.updated)}>{day(n.data.updated)}</time></>}</p>
       <h1>{n.data.title}</h1>
       <p class="lead">{n.data.summary}</p>
       <Content />
+      {n.data.tags.length > 0 && <p class="after">Temas: {n.data.tags.join(', ')}</p>}
       <p class="actions"><a class="btn line" href="/novedades/">Ver todas las novedades</a></p>
     </div></article>
   </section>

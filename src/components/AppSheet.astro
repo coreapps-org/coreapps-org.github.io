@@ -1,6 +1,6 @@
 ---
 // Ficha del catálogo: los mismos datos y en el mismo orden para todas las aplicaciones.
-import { statusText } from '../apps';
+import { statusText, LICENSE } from '../apps';
 const { a } = Astro.props;
 ---
 <article class="sheet" style={`--app:${a.color}`}>
@@ -17,7 +17,7 @@ const { a } = Astro.props;
       {a.difference && <div><dt>Qué la distingue</dt><dd>{a.difference}</dd></div>}
       {a.scope && <div><dt>Qué se piensa incluir</dt><dd>{a.scope}</dd></div>}
       <div><dt>Estado</dt><dd>{statusText(a)}</dd></div>
-      <div><dt>Licencia</dt><dd>{a.license ?? 'Por confirmar'}</dd></div>
+      <div><dt>Licencia</dt><dd>{LICENSE}</dd></div>
     </dl>
   </div>
 </article>

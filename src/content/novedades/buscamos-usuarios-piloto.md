@@ -2,6 +2,7 @@
 title: Buscamos usuarios piloto, contadores y noministas
 date: 2026-12-29
 kind: Convocatoria
+tags: [NominaCore, ContaCore, usuarios piloto]
 summary: Para comparar los resultados de NominaCore y ContaCore con los de empresas reales, antes de publicar la primera versión.
 ---
 

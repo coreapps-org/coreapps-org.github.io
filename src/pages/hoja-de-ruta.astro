@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
-import { app, byStatus } from '../apps';
+import { channels } from '../config';
+import { app, byStatus, names } from '../apps';
+const pending = channels.filter((c) => !c.url);
 const ready = byStatus('disponible');
 const plan = [
   ['nominacore', ['Cálculo ordinario, especial y anual', 'Timbrado, cancelación y sustitución', 'Archivos para IDSE y SUA'], ['Preparar el código para publicarlo', 'Manual de usuario'], ['Primera versión con instaladores', 'Recibir cambios de la comunidad']],
@@ -12,7 +14,7 @@ const plan = [
   <section class="band">
     <div class="wrap">
       <h1>Hoja de ruta</h1>
-      <p class="lead">Primero, que NominaCore y ContaCore sean confiables y se usen. Después, las demás. No damos fechas: una versión sale cuando sus cifras se comprobaron.</p>
+      <p class="lead">Primero, que {names(byStatus('desarrollo'))} sean confiables y se usen. Después, las demás. No damos fechas: una versión sale cuando sus cifras se comprobaron.</p>
       <nav class="jump" aria-label="En esta página"><a href="#disponibles">Disponibles</a><a href="#desarrollo">En desarrollo</a><a href="#planeadas">Planeadas</a><a href="#objetivos">Próximos objetivos</a></nav>
     </div>
   </section>
@@ -29,7 +31,7 @@ const plan = [
       <h2>En desarrollo</h2>
       {plan.map(([id, ...cols]) => { const a = app(id); return (
         <div class="plan" style={`--app:${a.color}`}>
-          <h3><a href={a.url}>{a.name}</a> <span>versión {a.version}</span></h3>
+          <h3><a href={a.url}>{a.name}</a> <span>{a.version}, sin publicar</span></h3>
           <ol class="track">{cols.map((c, i) => <li><h4>{['Hecho', 'Ahora', 'Después'][i]}</h4><ul>{c.map((t) => <li>{t}</li>)}</ul></li>)}</ol>
         </div>); })}
       <p class="after">«Hecho» quiere decir que funciona y tiene pruebas, no que un contador ya lo haya validado. <a href="/transparencia/#madurez">Ver el estado de madurez</a>.</p>
@@ -50,7 +52,7 @@ const plan = [
         <div><h3>Validar con quien sabe</h3><p>Que contadores y noministas revisen los criterios de cálculo, y que empresas piloto comparen los resultados con los suyos.</p></div>
         <div><h3>Publicar el código</h3><p>Cada repositorio se abrirá cuando la aplicación tenga instrucciones para compilarla, una forma de reportar problemas de seguridad y su primera versión instalable.</p></div>
         <div><h3>Documentar</h3><p>Guías de uso para quien nunca ha llevado estas tareas en un sistema, y la explicación de cómo se prueban los cálculos.</p></div>
-        <div><h3>Abrir la conversación</h3><p>Reportes de errores, propuestas y preguntas en público, y reglas escritas para aceptar cambios y tomar decisiones.</p></div>
+        <div><h3>Abrir la conversación</h3><p>Reportes de errores, propuestas y preguntas en público, y reglas escritas para aceptar cambios y tomar decisiones.{pending.length > 0 && ` Canales por abrir: ${new Intl.ListFormat('es').format(pending.map((c) => c.name))}.`}</p></div>
       </div>
     </div>
   </section>

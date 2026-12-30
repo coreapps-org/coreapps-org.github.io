@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { app } from '../apps';
+import { app, byStatus, names } from '../apps';
 import { contact } from '../config';
 const n = app('nominacore'), c = app('contacore');
 ---
@@ -43,7 +43,7 @@ const n = app('nominacore'), c = app('contacore');
     <div class="rows">
       <div><h3><a href={n.url}>{n.name}</a> {n.version}</h3><p>En desarrollo. Hace el ciclo completo de una nómina y tiene pruebas automáticas. Falta confirmar criterios con un contador, terminar el manual y publicar la primera versión.</p></div>
       <div><h3><a href={c.url}>{c.name}</a> {c.version}</h3><p>En desarrollo, en una etapa más temprana. Tiene pruebas automáticas, pero ningún contador ha revisado sus criterios ni se ha comparado un mes completo con otro sistema.</p></div>
-      <div><h3>Las demás</h3><p>InventarioCore, ComercialCore y POSCore son planes. No hay nada que instalar.</p></div>
+      <div><h3>Las demás</h3><p>{names(byStatus('planeada'))} son planes. No hay nada que instalar.</p></div>
     </div>
     <p class="after">Ninguna debe usarse hoy como único sistema para pagar, timbrar o declarar.</p>
   </div></section>
@@ -57,6 +57,6 @@ const n = app('nominacore'), c = app('contacore');
       <div><h3>Comparación en paralelo</h3><p>El último paso es llevar un periodo real en dos sistemas y explicar cada diferencia. Para eso buscamos <a href="/participar/#piloto">usuarios piloto</a>.</p></div>
     </div>
     <p class="after">La documentación de estas pruebas aún no es pública. Ninguna aplicación tiene certificación ni aval del SAT, del IMSS o de otra autoridad.</p>
-    <p class="actions"><a class="btn" href={contact('validacion')}>Ayudar a revisar un cálculo</a></p>
+    <p class="actions"><a class="btn" href={contact('validacion', 'comunidad')}>Ayudar a revisar un cálculo</a></p>
   </div></section>
 </Base>

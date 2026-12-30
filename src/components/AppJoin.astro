@@ -11,7 +11,7 @@ const a = app(Astro.props.id);
       {a.status === 'planeada'
         ? <p>Cuéntenos cómo lo resuelve hoy, qué le quita más tiempo y qué no puede faltar. Eso ayuda a decidir qué aplicación sigue y qué debe hacer primero.</p>
         : <p>Pruébela en paralelo con su sistema actual, revise un cálculo o ayude a escribir la guía de uso. {a.code ? <>Los errores y las propuestas se atienden en <a href={`${a.code}/issues`}>su repositorio</a>.</> : 'Cuando se publique el código también se podrán proponer cambios.'}</p>}
-      <p class="actions"><a class="btn" href={contact(`colaborar-${a.id}`)}>Escribirnos</a><a class="btn line" href="/participar/">Ver todas las formas de participar</a></p>
+      <p class="actions"><a class="btn" href={contact(`colaborar-${a.id}`, 'comunidad')}>Escribirnos</a><a class="btn line" href="/participar/">Ver todas las formas de participar</a></p>
       {a.status !== 'planeada' && <p class="after">Si necesita acompañamiento, vea las opciones de <a href="/soporte/">soporte</a>.</p>}
     </div>
   </div>

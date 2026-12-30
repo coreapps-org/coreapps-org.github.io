@@ -1,5 +1,5 @@
 ---
-import { app, statusText } from '../apps';
+import { app, statusText, LICENSE } from '../apps';
 import { contact } from '../config';
 const { id } = Astro.props;
 const a = app(id);
@@ -22,7 +22,7 @@ const planned = a.status === 'planeada';
   <dl>
     <div><dt>Estado</dt><dd>{statusText(a)}</dd></div>
     {a.platforms && <div><dt>Funciona en</dt><dd>{a.platforms}</dd></div>}
-    <div><dt>Licencia</dt><dd>{a.license ?? 'Por confirmar'}</dd></div>
+    <div><dt>Licencia</dt><dd>{LICENSE}</dd></div>
     <div><dt>Código</dt><dd>{a.code ? <a href={a.code}>Ver en GitHub</a> : planned ? 'Aún no existe' : 'Aún no se publica'}</dd></div>
     <div><dt>Documentación</dt><dd>{a.docs ? <a href={a.docs}>Leer</a> : planned ? 'Aún no existe' : 'Aún no se publica'}</dd></div>
   </dl>

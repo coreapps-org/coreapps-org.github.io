@@ -2,8 +2,9 @@
 import '@fontsource-variable/figtree';
 import '../styles/site.css';
 import { all } from '../apps';
-import { SITE, indexable, PLAUSIBLE_SRC, GITHUB, nexus, contact } from '../config';
-const { title, description, published, noindex = !indexable } = Astro.props;
+import { SITE, indexable, PLAUSIBLE_SRC, GITHUB, nexus, contact, SLOGAN } from '../config';
+/** `post`: datos de una novedad, para los metadatos de artículo. */
+const { title, description, post, noindex = !indexable } = Astro.props;
 const path = Astro.url.pathname;
 const full = path === '/' ? title : `${title} | CoreApps`;
 const nav = [['/aplicaciones/', 'Aplicaciones'], ['/hoja-de-ruta/', 'Hoja de ruta'], ['/participar/', 'Participar'], ['/transparencia/', 'Transparencia'], ['/novedades/', 'Novedades'], ['/soporte/', 'Soporte'], ['/iniciativa/', 'La iniciativa']];
@@ -19,10 +20,17 @@ const current = (u: string) => (u === path ? 'page' : (u === '/aplicaciones/' &&
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(path, SITE).href} />
+    <link rel="alternate" type="application/rss+xml" title="Novedades de CoreApps" href="/rss.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#021744" />
-    <meta property="og:type" content={published ? 'article' : 'website'} />
-    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta property="og:type" content={post ? 'article' : 'website'} />
+    {post && <>
+      <meta name="author" content={post.author} />
+      <meta property="article:published_time" content={post.date.toISOString()} />
+      <meta property="article:modified_time" content={(post.updated ?? post.date).toISOString()} />
+      <meta property="article:section" content={post.kind} />
+      {post.tags.map((t) => <meta property="article:tag" content={t} />)}
+    </>}
     <meta property="og:locale" content="es_MX" />
     <meta property="og:site_name" content="CoreApps" />
     <meta property="og:title" content={full} />
@@ -31,7 +39,7 @@ const current = (u: string) => (u === path ? 'page' : (u === '/aplicaciones/' &&
     <meta property="og:image" content={new URL('/og.png', SITE).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CoreApps" />
+    <meta property="og:image:alt" content="Logotipo de CoreApps" />
     <meta name="twitter:card" content="summary_large_image" />
     {PLAUSIBLE_SRC && <script is:inline async src={PLAUSIBLE_SRC}></script>}
     {PLAUSIBLE_SRC && <script is:inline>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>}
@@ -51,9 +59,9 @@ const current = (u: string) => (u === path ? 'page' : (u === '/aplicaciones/' &&
     <main id="contenido"><slot /></main>
     <footer class="foot">
       <div class="wrap cols">
-        <div><p class="foot-lead">Software libre para los negocios mexicanos.</p><p>Iniciativa patrocinada por <a href={nexus('pie')}>Nexus Core</a>.</p></div>
+        <div><p class="foot-lead">{SLOGAN}.</p><p>Iniciativa patrocinada por <a href={nexus('pie')}>Nexus Core</a>.</p></div>
         <div><h2>Aplicaciones</h2>{all.map((a) => <a href={a.url}>{a.name}</a>)}<a href="/hoja-de-ruta/">Hoja de ruta</a></div>
-        <div><h2>Comunidad</h2><a href="/participar/">Participar</a><a href="/participar/#piloto">Usuarios piloto</a><a href="/novedades/">Novedades</a><a href={GITHUB}>GitHub</a><a href="/soporte/">Soporte</a></div>
+        <div><h2>Comunidad</h2><a href="/participar/">Participar</a><a href="/participar/#piloto">Usuarios piloto</a><a href="/novedades/">Novedades</a><a href="/rss.xml">RSS</a><a href={GITHUB}>GitHub</a><a href="/soporte/">Soporte</a></div>
         <div><h2>La iniciativa</h2><a href="/iniciativa/">Quiénes somos</a><a href="/transparencia/">Transparencia</a><a href="/iniciativa/#licencias">Licencias y marca</a><a href="/privacidad/">Privacidad</a><a href={contact('pie')}>Contacto</a></div>
       </div>
     </footer>

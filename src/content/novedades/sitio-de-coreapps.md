@@ -1,7 +1,8 @@
 ---
 title: CoreApps ya tiene su propio sitio
 date: 2026-12-29
-kind: Avance
+kind: Anuncio
+tags: [CoreApps]
 summary: Reúne las aplicaciones, su estado, la hoja de ruta y las formas de participar.
 ---
 

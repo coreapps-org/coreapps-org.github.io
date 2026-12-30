@@ -13,7 +13,6 @@ export interface App {
   /** Lo que se piensa cubrir, en las planeadas. */
   scope?: string;
   platforms?: string;
-  license?: string;
   /** Direcciones públicas. Sin valor, el sitio dice que aún no se publica. */
   code?: string;
   docs?: string;
@@ -29,7 +28,6 @@ export const all: App[] = [
     audience: 'Empresas con trabajadores, noministas y despachos que llevan la nómina de varios clientes.',
     difference: 'Cada percepción y cada deducción es una fórmula en español que se puede leer, cambiar y auditar.',
     platforms: 'Windows, macOS y Linux, o servidor para varios usuarios',
-    license: 'AGPL 3.0 o posterior',
     shot: 'Nómina del periodo en NominaCore, con empleados ficticios.',
   },
   {
@@ -40,7 +38,6 @@ export const all: App[] = [
     audience: 'Contadores, despachos y empresas que llevan su propia contabilidad.',
     difference: 'Muestra los pendientes para cerrar el mes, y cada uno lleva a la pantalla donde se resuelve.',
     platforms: 'Windows y Linux, o desde el navegador',
-    license: 'AGPL 3.0 o posterior',
     shot: 'Inicio de ContaCore, con una empresa de ejemplo.',
   },
   {
@@ -68,8 +65,13 @@ export const all: App[] = [
     scope: 'Venta de mostrador, tickets y cortes de caja.',
   },
 ];
+/** La misma para toda la familia, también para las planeadas. */
+export const LICENSE = 'AGPL 3.0 o posterior';
 export const app = (id: string) => all.find((a) => a.id === id)!;
 export const byStatus = (s: Status) => all.filter((a) => a.status === s);
 export const statusText = (a: App) =>
   a.status === 'planeada' ? 'Planeada, sin desarrollo ni fecha'
-  : `${a.status === 'disponible' ? 'Disponible' : 'En desarrollo'}, versión ${a.version}`;
+  : a.status === 'disponible' ? `Disponible, versión ${a.version}`
+  : `En desarrollo, ${a.version} sin publicar`;
+/** «A, B y C» */
+export const names = (l: App[]) => new Intl.ListFormat('es').format(l.map((a) => a.name));

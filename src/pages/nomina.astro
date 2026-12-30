@@ -17,10 +17,23 @@ const formula = `SI(SALARIO_DIARIO <= SALARIO_MINIMO,
   <section class="band mist">
     <div class="wrap two">
       <div><h2>Una nómina que se puede explicar</h2><p>Cuando un trabajador pregunta por qué le descontaron, la respuesta está en el sistema. Las fórmulas están en español y cada empresa puede ajustarlas.</p><p>Las tablas de ISR, IMSS, UMA y salarios mínimos llevan su vigencia, para calcular cada periodo con la ley que le toca.</p></div>
-      <figure class="shot"><pre tabindex="0" role="region" aria-label="Fórmula de ejemplo"><code>{formula}</code></pre><figcaption>Ejemplo: parte exenta de las horas extra.</figcaption></figure>
+      <figure class="shot"><pre tabindex="0" role="region" aria-label="Fórmula de ejemplo"><code>{formula}</code></pre><figcaption>Ejemplo ilustrativo: parte de las horas extra dobles que no paga ISR.</figcaption></figure>
     </div>
   </section>
-  <section class="band">
+  <section class="band" id="ejemplo">
+    <div class="wrap split">
+      <div><h2>En qué se basa el ejemplo</h2><p>Consultado el 29 de diciembre de 2026 en los textos de la Cámara de Diputados. Falta que lo revise un fiscalista.</p></div>
+      <dl class="data">
+        <div><dt>Fundamento</dt><dd><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf">Ley del ISR</a>, artículo 93, fracción I: no paga impuesto el tiempo extra de quien gana el salario mínimo; para los demás, la mitad, con un tope de cinco salarios mínimos por semana de servicios. En ambos casos, dentro del límite de la legislación laboral.</dd></div>
+        <div><dt>Por qué dice UMA</dt><dd>La ley menciona salarios mínimos, pero como medida se leen como UMA desde la reforma <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf">constitucional</a> publicada el 27 de enero de 2016, artículo tercero transitorio.</dd></div>
+        <div><dt>Límite laboral</dt><dd><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">Ley Federal del Trabajo</a>, artículos 66 y 68, reformados el 1 de mayo de 2026. El cuarto transitorio de esa reforma fija el límite: 9 horas extra por semana en 2026 y 2027, y aumenta cada año hasta 12 en 2030.</dd></div>
+        <div><dt>Vigencia</dt><dd>Ley del ISR con última reforma del 13 de noviembre de 2026 y Ley Federal del Trabajo con última reforma del 14 de mayo de 2026.</dd></div>
+        <div><dt>Supuestos</dt><dd>Las horas ya están separadas en dobles y triples, y las dobles respetan el límite semanal.</dd></div>
+        <div><dt>Limitaciones</dt><dd>No incluye las horas triples ni el trabajo en días de descanso. En el programa, el 50% y las cinco UMA son datos con vigencia, no números escritos en la fórmula. Es un ejemplo para mostrar cómo se lee una regla, no una guía para calcular una nómina.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
     <div class="wrap">
       <h2>Qué hace</h2>
       <div class="rows">

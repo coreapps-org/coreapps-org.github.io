@@ -1,44 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
-import { byStatus } from '../apps';
-import { contact, DISCUSSIONS, GITHUB, SITE_REPO } from '../config';
-const open = [...byStatus('disponible'), ...byStatus('desarrollo')].filter((a) => a.code);
+import { byStatus, names } from '../apps';
+import { channels, contact, contactByForm, GITHUB, SITE_REPO } from '../config';
+const dev = byStatus('desarrollo');
+const open = [...byStatus('disponible'), ...dev].filter((a) => a.code);
+const talk = channels.find((c) => c.name === 'GitHub Discussions')?.url;
+const active = channels.filter((c) => c.url), pending = channels.filter((c) => !c.url);
+const community = contact('participar', 'comunidad');
 ---
-<Base title="Participar" description="Cómo ayudar a CoreApps: ser usuario piloto, revisar cálculos, documentar, diseñar, traducir o programar.">
+<Base title="Participar" description="Entrada a la comunidad de CoreApps: hacer preguntas, reportar errores, proponer funciones, ser usuario piloto, revisar cálculos, documentar o programar.">
   <section class="band">
     <div class="wrap">
       <h1>Participar</h1>
-      <p class="lead">No hace falta programar. Lo que más necesita hoy el proyecto son personas que conozcan la nómina y la contabilidad de una empresa.</p>
+      <p class="lead">La comunidad de CoreApps apenas empieza. No hace falta programar: lo que más necesita hoy son personas que conozcan la nómina, la contabilidad y el día a día de un negocio.</p>
       <p class="actions"><a class="btn" href="#piloto">Ser usuario piloto</a><a class="btn line" href="#codigo">Contribuir al código</a><a class="btn line" href="#canales">Ver los canales</a></p>
     </div>
   </section>
   <section class="band" style="padding-top:0">
     <div class="wrap">
-      <h2>Qué puede hacer cada quien</h2>
+      <h2>Qué puede hacer</h2>
       <div class="rows">
-        <div><h3>Usuarios finales</h3><p>Cuéntenos cómo trabaja hoy, qué le estorba y qué palabra no se entiende en una pantalla. Sirve aunque lleve todo en Excel.</p></div>
-        <div><h3>Microempresas y pymes</h3><p>Pruebe una aplicación en paralelo con su forma actual de trabajar y díganos en qué no coinciden. <a href="#piloto">Qué implica</a>.</p></div>
-        <div><h3>Contadores, fiscalistas y noministas</h3><p>Revise un cálculo, un papel de trabajo o un criterio fiscal. Un caso bien explicado vale más que una lista de funciones.</p></div>
-        <div><h3>Consultores</h3><p>Diga qué necesitan las empresas que atiende y qué haría falta para implementarlas. También puede ofrecer sus propios servicios con las aplicaciones.</p></div>
-        <div><h3>Desarrolladores</h3><p>Las dos aplicaciones están escritas en Rust, con interfaz en React. <a href="#codigo">Cómo contribuir al código</a>.</p></div>
-        <div><h3>Documentación, traducción, pruebas y diseño</h3><p>Guías de uso, textos más claros, casos de prueba, revisión de accesibilidad y propuestas de interfaz.</p></div>
+        <div><h3>Hacer una pregunta</h3><p>{talk ? <>En <a href={talk}>GitHub Discussions</a>, donde la respuesta le sirve también a otros.</> : <>Por <a href={community}>contacto directo</a>, mientras se abre un espacio público.</>} Antes, vea si ya está en <a href="/transparencia/">Transparencia</a>.</p></div>
+        <div><h3>Proponer una función</h3><p>Cuéntenos el problema antes que la solución: quién lo tiene, cada cuánto y cómo lo resuelve hoy. {talk ? <>Se conversa en <a href={talk}>GitHub Discussions</a>.</> : <>Por ahora, por <a href={community}>contacto directo</a>.</>}</p></div>
+        <div><h3>Reportar un error</h3><p>{open.length > 0
+          ? <>En el repositorio de la aplicación: {open.map((a, i) => <>{i > 0 && ', '}<a href={`${a.code}/issues`}>{a.name}</a></>)}.</>
+          : <>De este sitio, en <a href={`${SITE_REPO}/issues`}>GitHub</a> (pide una cuenta). De las aplicaciones, por <a href={community}>contacto directo</a> hasta que se abran sus repositorios.</>} Diga qué hizo, qué esperaba y qué pasó.</p></div>
+        <div><h3>Probar y revisar cálculos</h3><p>Sirve comparar una nómina o un mes contable, y también un solo caso difícil con su fundamento legal. <a href="/transparencia/#validacion">Cómo se validan los cálculos</a>.</p></div>
+        <div><h3>Documentar</h3><p>Guías de uso, textos más claros, traducciones y materiales para enseñar. Los de este sitio ya se pueden corregir en <a href={SITE_REPO}>su repositorio</a>.</p></div>
+        <div><h3>Compartir su experiencia</h3><p>Cómo organiza un negocio su nómina, su almacén o su cobranza. Con su permiso, lo que sirva a otros se publica en <a href="/novedades/">Novedades</a>.</p></div>
       </div>
     </div>
   </section>
   <section class="band mist" id="piloto">
-    <div class="wrap split">
+    <div class="wrap">
       <h2>Usuarios piloto</h2>
-      <div>
-        <p>Un piloto lleva una nómina o un mes de contabilidad dos veces: con su método de siempre y con la aplicación. Después comparamos los resultados y corregimos las diferencias.</p>
-        <ul>
-          <li>Su método actual sigue siendo el que vale para pagar, timbrar y declarar.</li>
-          <li>Los datos se quedan en su equipo. Para reportar una diferencia basta un ejemplo con cifras inventadas.</li>
-          <li>Participar no tiene costo ni obliga a contratar nada.</li>
-          <li>Es software en desarrollo: tendrá errores, y algunas cosas van a cambiar.</li>
-        </ul>
-        <p>Al escribirnos, díganos a qué se dedica el negocio, cuántas personas trabajan en él, cómo lleva hoy la nómina o la contabilidad y qué aplicación quiere probar.</p>
-        <p class="actions"><a class="btn" href={contact('piloto')}>Me interesa ser piloto</a></p>
+      <p>Un piloto lleva una nómina o un mes de contabilidad dos veces: con su método de siempre y con {names(dev).replace(' y ', ' o ')}. Después se comparan los resultados y se corrigen las diferencias.</p>
+      <div class="two lists">
+        <div><h3>A quién buscamos</h3><ul>
+          <li>Microempresas y pequeños negocios, aunque lleven todo en Excel</li>
+          <li>Contadores y noministas</li>
+          <li>Especialistas fiscales</li>
+          <li>Consultores que atienden a varios negocios</li>
+          <li>Desarrolladores que quieran probar la instalación</li>
+        </ul></div>
+        <div><h3>Qué esperamos de usted</h3><ul>
+          <li>Que mantenga su método actual: es el que vale para pagar, timbrar y declarar</li>
+          <li>Que compare y nos diga qué no coincide o no se entiende</li>
+          <li>Que avise si ya no puede seguir; puede dejarlo cuando quiera</li>
+        </ul></div>
+        <div><h3>Qué debe saber antes</h3><ul>
+          <li>Son aplicaciones en desarrollo: tienen errores y van a cambiar</li>
+          <li>Un contador todavía no ha confirmado sus criterios de cálculo</li>
+          <li>No hay garantía ni tiempo de respuesta comprometido</li>
+          <li>Participar no cuesta ni obliga a contratar nada</li>
+        </ul></div>
+        <div><h3>Qué datos usar</h3><ul>
+          <li>Empiece con la empresa de ejemplo o con datos inventados</li>
+          <li>Si después usa datos reales, que sea en un equipo suyo, con acceso limitado y con autorización de la empresa</li>
+          <li>No use su e.firma, su sello ni sus contraseñas del SAT o del IMSS en una prueba</li>
+          <li>No nos envíe datos de personas ni de clientes</li>
+        </ul></div>
       </div>
+      <p>Al escribirnos, díganos a qué se dedica, cuántas personas trabajan en el negocio, cómo lleva hoy la nómina o la contabilidad y qué aplicación quiere probar. No todas las solicitudes se podrán atender al mismo tiempo.</p>
+      <p class="actions"><a class="btn" href={contact('piloto', 'comunidad')}>Me interesa ser piloto</a></p>
     </div>
   </section>
   <section class="band" id="codigo">
@@ -47,30 +71,31 @@ const open = [...byStatus('disponible'), ...byStatus('desarrollo')].filter((a) =
       <div>
         {open.length > 0
           ? <p>Ya se puede ver y proponer cambios en {open.map((a, i) => <>{i > 0 && ', '}<a href={a.code}>{a.name}</a></>)}.</p>
-          : <p>Los repositorios de NominaCore y ContaCore todavía no son públicos. Cada uno se abrirá cuando la aplicación tenga instrucciones para compilarla, una forma de reportar problemas de seguridad y su primera versión instalable.</p>}
-        <p>Este sitio sí es abierto: puede corregir un texto, mejorar la accesibilidad o reportar un error en <a href={SITE_REPO}>su repositorio</a>.</p>
+          : <p>Los repositorios de {names(dev)} todavía no son públicos. Cada uno se abrirá cuando la aplicación tenga instrucciones para compilarla, una forma de reportar problemas de seguridad y su primera versión instalable.</p>}
+        <p>Las dos están escritas en Rust, con interfaz en React. Este sitio está hecho con Astro y sí es abierto: puede corregir un texto o mejorar la accesibilidad en <a href={SITE_REPO}>su repositorio</a>.</p>
         <p>Si quiere colaborar en las aplicaciones, escríbanos y díganos con qué ha trabajado.</p>
-        <p class="actions"><a class="btn" href={contact('codigo')}>Quiero colaborar en el código</a><a class="btn line" href={GITHUB}>Ver la organización en GitHub</a></p>
+        <p class="actions"><a class="btn" href={contact('codigo', 'comunidad')}>Quiero colaborar en el código</a><a class="btn line" href={GITHUB}>Ver la organización en GitHub</a></p>
       </div>
     </div>
   </section>
   <section class="band" id="canales" style="padding-top:0">
     <div class="wrap">
-      <h2>Dónde se conversa</h2>
+      <h2>Canales</h2>
       <div class="rows">
-        <div><h3>Errores y propuestas</h3><p>{open.length > 0
-          ? <>En el repositorio de cada aplicación: {open.map((a, i) => <>{i > 0 && ', '}<a href={`${a.code}/issues`}>{a.name}</a></>)}.</>
-          : 'Se atenderán en público, en el repositorio de cada aplicación, cuando se abra. Mientras tanto, por el formulario de contacto.'}</p></div>
-        <div><h3>Preguntas e ideas</h3><p>{DISCUSSIONS ? <>En <a href={DISCUSSIONS}>GitHub Discussions</a>.</> : 'Habrá un espacio de conversación en GitHub Discussions. Todavía no está activo.'}</p></div>
-        <div><h3>Este sitio</h3><p><a href={`${SITE_REPO}/issues`}>Reportar un error o proponer una mejora</a>. Requiere una cuenta de GitHub.</p></div>
-        <div><h3>Contacto directo</h3><p>El <a href={contact('participar')}>formulario de contacto</a> es de Nexus Core, patrocinador de la iniciativa. Mencione CoreApps en el mensaje.</p></div>
+        {active.map((c) => <div><h3>{c.name}</h3><p><a href={c.url}>Abrir {c.name}</a>: {c.use}.</p></div>)}
+        <div><h3>Novedades</h3><p>Avances y convocatorias, <a href="/novedades/">en este sitio</a> o por <a href="/rss.xml">RSS</a>.</p></div>
+        <div><h3>GitHub</h3><p><a href={`${SITE_REPO}/issues`}>Errores y mejoras de este sitio</a>. Las aplicaciones tendrán ahí sus reportes y sus versiones cuando se publiquen.</p></div>
+        <div><h3>Contacto directo</h3><p>{contactByForm
+          ? <>Por el <a href={contact('canales')}>formulario de Nexus Core</a>, patrocinador de la iniciativa. Mencione CoreApps en el mensaje.</>
+          : <a href={contact('canales')}>Escribir un correo</a>}</p></div>
       </div>
+      {pending.length > 0 && <p class="after">Todavía no existen, pero están en los planes: {pending.map((c, i) => <>{i > 0 && '; '}{c.name}, para {c.use}</>)}. Si encuentra una cuenta con nuestro nombre que no esté en esta página, no es nuestra.</p>}
     </div>
   </section>
   <section class="band mist">
     <div class="wrap split">
       <h2>Cuide la información</h2>
-      <div><p>No envíe datos reales de trabajadores o clientes, ni certificados o contraseñas. Para explicar un error basta un ejemplo con cifras inventadas: el periodo, la regla y el resultado que esperaba.</p><p>Si encuentra un problema de seguridad, avísenos por el <a href={contact('seguridad')}>formulario de contacto</a> antes de publicarlo.</p></div>
+      <div><p>No envíe datos reales de trabajadores o clientes, ni certificados o contraseñas. Para explicar un error basta un ejemplo con cifras inventadas: el periodo, la regla y el resultado que esperaba.</p><p>Si encuentra un problema de seguridad, avísenos por <a href={contact('seguridad', 'seguridad')}>contacto directo</a> antes de publicarlo.</p></div>
     </div>
   </section>
 </Base>
