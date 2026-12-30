@@ -40,8 +40,8 @@ Las experiencias y cifras deben ser reales, comprobables y publicarse con permis
 `nomina.astro`. No se publica lo que no se haya podido comprobar.
 
 **Cambiar el estado de una aplicación.** Edite `status` en `src/apps.ts`. Al publicar su código o documentación, llene
-`code` y `docs`: los enlaces aparecen solos. Cuando una planeada pasa a estable necesita además su propia página,
-como `nomina.astro`, y su avance en `roadmap.astro`.
+`code` y `docs`: los enlaces aparecen solos. Cuando una planeada pasa a disponible necesita además su propia página,
+como `nomina.astro`, y lo que incluye en `roadmap.astro`.
 
 **Abrir un canal o un correo.** Llene `url` en `channels`, o la dirección en `MAIL`, en `src/config.ts`. Sólo cuando exista
 y se haya probado; sin correo se usa el formulario de contacto.

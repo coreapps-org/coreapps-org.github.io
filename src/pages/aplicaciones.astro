@@ -9,10 +9,9 @@ const ready = byStatus('disponible');
     <div class="wrap">
       <h1>Aplicaciones</h1>
       <p class="lead">Una familia de cinco aplicaciones. Cada una resuelve una parte de la administración, funciona por separado y guarda sus propios datos.</p>
-      {ready.length > 0 && <><h2 class="group">Disponibles</h2>{ready.map((a) => <AppSheet a={a} />)}</>}
-      <h2 class="group">Estables</h2>
-      <p>Ya funcionan y sus resultados están validados. Estamos preparando su publicación. Cuando usa las dos, la póliza de la nómina pasa a la contabilidad.</p>
-      {byStatus('estable').map((a) => <AppSheet a={a} />)}
+      <h2 class="group">Disponibles</h2>
+      <p>Son estables y sus resultados están validados. Cuando usa las dos, la póliza de la nómina pasa a la contabilidad.</p>
+      {ready.map((a) => <AppSheet a={a} />)}
       <h2 class="group">Planeadas</h2>
       <p>Son las siguientes de la familia. Aquí se describe lo que se piensa incluir. Si su negocio necesita alguna, <a href="/participar/">cuéntenos</a>.</p>
       {byStatus('planeada').map((a) => <AppSheet a={a} />)}

@@ -19,7 +19,7 @@ const n = app('nominacore'), c = app('contacore');
   <section class="band" id="costos"><div class="wrap">
     <h2>Qué es gratuito y qué puede costar</h2>
     <div class="two lists">
-      <div><h3>Sin costo</h3><ul><li>Las aplicaciones completas, sin límite de usuarios ni de empresas por licencia</li><li>Las actualizaciones que publique el proyecto</li><li>El código fuente y la documentación, cuando se publiquen</li><li>La ayuda de la comunidad, sin tiempo de respuesta garantizado</li></ul></div>
+      <div><h3>Sin costo</h3><ul><li>Las aplicaciones completas, sin límite de usuarios ni de empresas por licencia</li><li>Las actualizaciones que publique el proyecto</li><li>El código fuente y la documentación</li><li>La ayuda de la comunidad, sin tiempo de respuesta garantizado</li></ul></div>
       <div><h3>Puede tener un costo</h3><ul><li>El timbrado, que cobra cada PAC</li><li>El equipo o el servidor donde se instale</li><li>El trabajo de su contador</li><li>La instalación, capacitación, adaptación o soporte, si decide contratarlos</li></ul></div>
     </div>
     <p>No hay una edición recortada y otra de pago. Las aplicaciones son las mismas con servicios contratados o sin ellos.</p>
@@ -41,8 +41,8 @@ const n = app('nominacore'), c = app('contacore');
   <section class="band" id="estado"><div class="wrap">
     <h2>En qué estado están</h2>
     <div class="rows">
-      <div><h3><a href={n.url}>{n.name}</a> {n.version}</h3><p>Estable y validada. Hace el ciclo completo de una nómina y tiene pruebas automáticas. Sigue terminar el manual y publicar la primera versión.</p></div>
-      <div><h3><a href={c.url}>{c.name}</a> {c.version}</h3><p>Estable y validada. Lleva el mes completo, de los CFDI a la declaración, y tiene pruebas automáticas. Sigue publicar la primera versión.</p></div>
+      <div><h3><a href={n.url}>{n.name}</a> {n.version}</h3><p>Disponible, estable y validada. Hace el ciclo completo de una nómina y tiene pruebas automáticas.</p></div>
+      <div><h3><a href={c.url}>{c.name}</a> {c.version}</h3><p>Disponible, estable y validada. Lleva el mes completo, de los CFDI a la declaración, y tiene pruebas automáticas.</p></div>
       <div><h3>Las demás</h3><p>{names(byStatus('planeada'))} están planeadas. El orden está en el <a href="/roadmap/">roadmap</a>.</p></div>
     </div>
   </div></section>
@@ -55,7 +55,7 @@ const n = app('nominacore'), c = app('contacore');
       <div><h3>Criterios documentados</h3><p>Cuando una regla admite más de una práctica, se anota qué hace el programa y cuál es la alternativa. Así su contador puede elegir la que corresponde a la empresa.</p></div>
       <div><h3>Más casos</h3><p>Cada empresa tiene particularidades. Los casos que aportan los <a href="/participar/#piloto">usuarios piloto</a> y los contadores se suman a las pruebas.</p></div>
     </div>
-    <p class="after">La documentación de estas pruebas se publicará con el código. La validación es del proyecto: no es una certificación del SAT, del IMSS ni de otra autoridad.</p>
+    <p class="after">La validación es del proyecto: no es una certificación del SAT, del IMSS ni de otra autoridad.</p>
     <p class="actions"><a class="btn" href={contact('validacion', 'comunidad')}>Ayudar a revisar un cálculo</a></p>
   </div></section>
 </Base>

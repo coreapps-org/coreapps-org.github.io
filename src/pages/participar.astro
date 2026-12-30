@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { byStatus, names } from '../apps';
 import { channels, contact, contactByForm, GITHUB, SITE_REPO } from '../config';
-const dev = byStatus('estable');
-const open = [...byStatus('disponible'), ...dev].filter((a) => a.code);
+const dev = byStatus('disponible');
+const open = dev.filter((a) => a.code);
 const talk = channels.find((c) => c.name === 'GitHub Discussions')?.url;
 const community = contact('participar', 'comunidad');
 ---
@@ -23,7 +23,7 @@ const community = contact('participar', 'comunidad');
         <div><h3>Proponer una función</h3><p>Cuéntenos el problema antes que la solución: quién lo tiene, cada cuánto y cómo lo resuelve hoy. {talk ? <>Se conversa en <a href={talk}>GitHub Discussions</a>.</> : <>Por <a href={community}>contacto directo</a>.</>}</p></div>
         <div><h3>Reportar un error</h3><p>{open.length > 0
           ? <>En el repositorio de la aplicación: {open.map((a, i) => <>{i > 0 && ', '}<a href={`${a.code}/issues`}>{a.name}</a></>)}.</>
-          : <>De este sitio, en <a href={`${SITE_REPO}/issues`}>GitHub</a> (pide una cuenta). De las aplicaciones, por <a href={community}>contacto directo</a> hasta que se abran sus repositorios.</>} Diga qué hizo, qué esperaba y qué pasó.</p></div>
+          : <>De este sitio, en <a href={`${SITE_REPO}/issues`}>GitHub</a> (pide una cuenta). De las aplicaciones, por <a href={community}>contacto directo</a>.</>} Diga qué hizo, qué esperaba y qué pasó.</p></div>
         <div><h3>Aportar casos</h3><p>Una nómina, un mes contable o un solo caso difícil con su fundamento legal amplían las pruebas. <a href="/transparencia/#validacion">Cómo se validan los cálculos</a>.</p></div>
         <div><h3>Documentar</h3><p>Guías de uso, textos más claros, traducciones y materiales para enseñar. Los de este sitio ya se pueden corregir en <a href={SITE_REPO}>su repositorio</a>.</p></div>
         <div><h3>Compartir su experiencia</h3><p>Cómo organiza un negocio su nómina, su almacén o su cobranza. Con su permiso, lo que sirva a otros se publica en <a href="/novedades/">Novedades</a>.</p></div>
@@ -33,7 +33,7 @@ const community = contact('participar', 'comunidad');
   <section class="band mist" id="piloto">
     <div class="wrap">
       <h2>Usuarios piloto</h2>
-      <p>Un piloto es de los primeros en usar {names(dev).replace(' y ', ' o ')} en su negocio, antes de la publicación general, y nos cuenta cómo le fue.</p>
+      <p>Un piloto usa {names(dev).replace(' y ', ' o ')} en su negocio y nos cuenta cómo le fue.</p>
       <div class="two lists">
         <div><h3>A quién buscamos</h3><ul>
           <li>Microempresas y pequeños negocios, aunque lleven todo en Excel</li>
@@ -70,8 +70,8 @@ const community = contact('participar', 'comunidad');
       <div>
         {open.length > 0
           ? <p>Ya se puede ver y proponer cambios en {open.map((a, i) => <>{i > 0 && ', '}<a href={a.code}>{a.name}</a></>)}.</p>
-          : <p>Los repositorios de {names(dev)} se están preparando. Cada uno se abrirá cuando la aplicación tenga instrucciones para compilarla, una forma de reportar problemas de seguridad y su primera versión instalable.</p>}
-        <p>Las dos están escritas en Rust, con interfaz en React. Este sitio está hecho con Astro y sí es abierto: puede corregir un texto o mejorar la accesibilidad en <a href={SITE_REPO}>su repositorio</a>.</p>
+          : <p>Puede colaborar en {names(dev)}: corregir un error, agregar una función o mejorar la documentación.</p>}
+        <p>Las dos están escritas en Rust, con interfaz en React. Este sitio está hecho con Astro y su código está en GitHub: puede corregir un texto o mejorar la accesibilidad en <a href={SITE_REPO}>su repositorio</a>.</p>
         <p>Si quiere colaborar en las aplicaciones, escríbanos y díganos con qué ha trabajado.</p>
         <p class="actions"><a class="btn" href={contact('codigo', 'comunidad')}>Quiero colaborar en el código</a><a class="btn line" href={GITHUB}>Ver la organización en GitHub</a></p>
       </div>
@@ -83,7 +83,7 @@ const community = contact('participar', 'comunidad');
       <div class="rows">
         {channels.map((c) => <div><h3>{c.name}</h3><p><a href={c.url}>Abrir {c.name}</a>: {c.use}.</p></div>)}
         <div><h3>Novedades</h3><p>Avances y convocatorias, <a href="/novedades/">en este sitio</a> o por <a href="/rss.xml">RSS</a>.</p></div>
-        <div><h3>GitHub</h3><p><a href={`${SITE_REPO}/issues`}>Errores y mejoras de este sitio</a>. Las aplicaciones tendrán ahí sus reportes y sus versiones cuando se publiquen.</p></div>
+        <div><h3>GitHub</h3><p><a href={`${SITE_REPO}/issues`}>Errores y mejoras de este sitio</a>.</p></div>
         <div><h3>Contacto directo</h3><p>{contactByForm
           ? <>Por el <a href={contact('canales')}>formulario de Nexus Core</a>, patrocinador de la iniciativa. Mencione CoreApps en el mensaje.</>
           : <a href={contact('canales')}>Escribir un correo</a>}</p></div>

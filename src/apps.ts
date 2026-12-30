@@ -1,5 +1,5 @@
-/** Estado real de cada aplicación. «estable»: validada, con la publicación en preparación. «disponible»: con código público y una versión que se puede instalar. */
-export type Status = 'disponible' | 'estable' | 'planeada';
+/** Estado real de cada aplicación. «disponible»: estable y validada. */
+export type Status = 'disponible' | 'planeada';
 
 export interface App {
   id: string; name: string; area: string; url: string; color: string;
@@ -13,7 +13,7 @@ export interface App {
   /** Lo que se piensa cubrir, en las planeadas. */
   scope?: string;
   platforms?: string;
-  /** Direcciones públicas. Sin valor, el sitio dice que aún no se publica. */
+  /** Direcciones públicas. Sin valor, el sitio no las muestra. */
   code?: string;
   docs?: string;
   shot?: string;
@@ -22,7 +22,7 @@ export interface App {
 export const all: App[] = [
   {
     id: 'nominacore', name: 'NominaCore', area: 'Nómina', url: '/nomina/', color: '#1249d1',
-    status: 'estable', version: '0.108',
+    status: 'disponible', version: '0.108',
     lead: 'Calcula, timbra y explica la nómina de una empresa mexicana.',
     problem: 'Calcular la nómina en hojas de Excel que sólo entiende quien las hizo, o en un programa que da el importe sin decir de dónde salió.',
     audience: 'Empresas con trabajadores, noministas y despachos que llevan la nómina de varios clientes.',
@@ -32,7 +32,7 @@ export const all: App[] = [
   },
   {
     id: 'contacore', name: 'ContaCore', area: 'Contabilidad', url: '/contabilidad/', color: '#113b2f',
-    status: 'estable', version: '0.17',
+    status: 'disponible', version: '0.17',
     lead: 'Lleva la contabilidad del mes, de los CFDI a la declaración.',
     problem: 'Llegar a la fecha de la declaración sin saber qué facturas, movimientos del banco o pólizas faltan por registrar.',
     audience: 'Contadores, despachos y empresas que llevan su propia contabilidad.',
@@ -71,7 +71,6 @@ export const app = (id: string) => all.find((a) => a.id === id)!;
 export const byStatus = (s: Status) => all.filter((a) => a.status === s);
 export const statusText = (a: App) =>
   a.status === 'planeada' ? 'Planeada'
-  : a.status === 'disponible' ? `Disponible, versión ${a.version}`
-  : `Estable, versión ${a.version}. Publicación en preparación`;
+  : `Disponible, versión ${a.version}`;
 /** «A, B y C» */
 export const names = (l: App[]) => new Intl.ListFormat('es').format(l.map((a) => a.name));

@@ -79,11 +79,6 @@ pre{background:var(--ink);color:#fff;padding:1.4rem;overflow-x:auto;font-size:.9
 .sponsor{display:grid;grid-template-columns:220px 1fr;gap:2rem 4.5rem;align-items:center}
 .sponsor img{width:220px}
 
-.track{margin:2.2rem 0 0;padding:0;list-style:none;max-width:none;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
-.track>li{background:var(--mist);padding:1.4rem 1.5rem;border-left:4px solid var(--app)}
-.track>li{min-height:12.5rem}.track>li:nth-child(2){min-height:15rem}.track>li:nth-child(3){min-height:17.5rem}
-.track ul{padding-left:1.1rem;margin:0}.track h4{font-size:1.2rem;margin:0 0 .6em;line-height:1.12}
-.plan+.plan{margin-top:3rem}.plan h3{font-size:1.5rem}.plan h3 a{color:var(--app)}.plan h3 span{font-weight:400;font-size:1.0625rem;color:var(--soft);letter-spacing:0}
 
 details.q{border-bottom:1px solid var(--line);padding:1.1rem 0}
 details.q summary{font-weight:650;cursor:pointer}
@@ -108,12 +103,11 @@ details.q p{margin:.7rem 0 0}
   :root{--rise:2.2rem}
   .sheet{grid-template-columns:1fr;gap:1.4rem}
   .hero{padding:3rem 0}
-  .hero .wrap,.sponsor,.split,.two,.applist,.track{grid-template-columns:1fr}
+  .hero .wrap,.sponsor,.split,.two,.applist{grid-template-columns:1fr}
   .hero .door{max-width:170px;justify-self:start}
   section.band{padding:3.5rem 0}
   .rows>*{grid-template-columns:1fr}
   .rows.icons>*{grid-template-columns:56px 1fr;column-gap:1.1rem}.rows.icons img{grid-row:span 2}
-  .track>li:nth-child(n){min-height:0;border-bottom:1px solid var(--line)}
   .sponsor img{width:150px}
   pre{font-size:.8rem;padding:1.1rem}
   .apphead{padding:3rem 0}.apphead .wrap{grid-template-columns:1fr;gap:1.3rem}.apphead img{width:92px}

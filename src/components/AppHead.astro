@@ -12,7 +12,7 @@ const planned = a.status === 'planeada';
       <h1>{a.name}</h1>
       <p class="lead"><slot /></p>
       <p class="actions">
-        <a class="btn light" href={planned ? contact(id) : '/participar/#piloto'}>{planned ? 'Decirnos qué necesita' : 'Ser usuario piloto'}</a>
+        <a class="btn light" href={a.code ?? contact(id)}>{planned ? 'Decirnos qué necesita' : a.code ? `Obtener ${a.name}` : `Solicitar ${a.name}`}</a>
         <a class="btn ghost" href="/roadmap/">Ver el roadmap</a>
       </p>
     </div>
@@ -23,7 +23,7 @@ const planned = a.status === 'planeada';
     <div><dt>Estado</dt><dd>{statusText(a)}</dd></div>
     {a.platforms && <div><dt>Funciona en</dt><dd>{a.platforms}</dd></div>}
     <div><dt>Licencia</dt><dd>{LICENSE}</dd></div>
-    <div><dt>Código</dt><dd>{a.code ? <a href={a.code}>Ver en GitHub</a> : planned ? 'Aún no existe' : 'Aún no se publica'}</dd></div>
-    <div><dt>Documentación</dt><dd>{a.docs ? <a href={a.docs}>Leer</a> : planned ? 'Aún no existe' : 'Aún no se publica'}</dd></div>
+    {a.code && <div><dt>Código</dt><dd><a href={a.code}>Ver en GitHub</a></dd></div>}
+    {a.docs && <div><dt>Documentación</dt><dd><a href={a.docs}>Leer</a></dd></div>}
   </dl>
 </div>
