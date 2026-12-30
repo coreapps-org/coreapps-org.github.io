@@ -22,8 +22,8 @@ const latest = (await news()).slice(0, 2);
     <div class="wrap">
       <h2>Empezamos por lo que toda empresa tiene que cumplir</h2>
       <p class="lead">Un negocio pequeño tiene casi las mismas obligaciones de nómina y contabilidad que uno grande, con mucho menos tiempo y presupuesto. Por eso son las dos primeras aplicaciones.</p>
-      <div class="applist">{byStatus('desarrollo').map((a) => <AppCard a={a} />)}</div>
-      <p class="after">Después vienen {byStatus('planeada').map((a, i, l) => <>{i ? (i === l.length - 1 ? ' y ' : ', ') : ''}<a href={a.url}>{a.name}</a></>)}, todavía sin desarrollo.</p>
+      <div class="applist">{byStatus('estable').map((a) => <AppCard a={a} />)}</div>
+      <p class="after">Después vienen {byStatus('planeada').map((a, i, l) => <>{i ? (i === l.length - 1 ? ' y ' : ', ') : ''}<a href={a.url}>{a.name}</a></>)}.</p>
     </div>
   </section>
   <section class="band">
@@ -36,15 +36,15 @@ const latest = (await news()).slice(0, 2);
         <div><h3>Se puede adaptar</h3><p>Usted, su contador o su técnico pueden ajustar la aplicación a la forma en que trabaja la empresa.</p></div>
         <div><h3>Usted elige quién le ayuda</h3><p>Puede usarla por su cuenta o contratar a cualquier proveedor. Ninguno es obligatorio, tampoco quien patrocina la iniciativa.</p></div>
       </div>
-      <p class="actions"><a class="btn line" href="/transparencia/">Qué es gratuito, qué cuesta y qué falta</a></p>
+      <p class="actions"><a class="btn line" href="/transparencia/">Qué es gratuito y qué cuesta</a></p>
     </div>
   </section>
   <section class="band mist">
     <div class="wrap split">
-      <h2>Todavía no se pueden descargar. Ya se puede ayudar.</h2>
+      <h2>Estables, validadas y próximas a publicarse</h2>
       <div>
-        <p>Estamos preparando la publicación del código. Mientras tanto, queremos comparar los resultados con los de empresas reales y con la opinión de contadores.</p>
-        <p>Buscamos microempresas y pequeños negocios, contadores, noministas, especialistas fiscales, consultores y desarrolladores. No importa si hoy lleva todo en Excel.</p>
+        <p>NominaCore y ContaCore ya funcionan y sus resultados están validados. Estamos preparando la publicación del código y de los instaladores.</p>
+        <p>Para las primeras instalaciones buscamos microempresas y pequeños negocios, contadores, noministas, especialistas fiscales, consultores y desarrolladores. No importa si hoy lleva todo en Excel.</p>
         <p class="actions"><a class="btn" href="/participar/#piloto">Ser usuario piloto</a><a class="btn line" href="/participar/#codigo">Contribuir al código</a></p>
       </div>
     </div>
@@ -61,8 +61,8 @@ const latest = (await news()).slice(0, 2);
       <h2>Preguntas frecuentes</h2>
       <div>
         <details class="q"><summary>¿De verdad son gratuitas?</summary><p>El software no tiene costo de licencia. Puede haber otros gastos: el timbrado con un PAC, un servidor si lo necesita, o la implementación y el soporte si decide contratarlos. <a href="/transparencia/#costos">Ver el detalle</a>.</p></details>
-        <details class="q"><summary>¿Puedo usarlas ya como mi sistema principal?</summary><p>Aún no. Están en desarrollo y los resultados se deben comparar con su sistema actual, con las publicaciones oficiales y con su contador. En <a href="/transparencia/#madurez">Transparencia</a> decimos qué está probado y qué no.</p></details>
-        <details class="q"><summary>Hoy llevo todo en Excel, ¿me sirven?</summary><p>Están pensadas también para usted. NominaCore ya intercambia datos con Excel y ContaCore entrega sus reportes en ese formato. Por ahora sirven para probar, no para dejar su forma actual de trabajar.</p></details>
+        <details class="q"><summary>¿Puedo usarlas como mi sistema principal?</summary><p>Sí, para eso están hechas. NominaCore y ContaCore son estables y sus resultados están validados; los instaladores se publicarán con la primera versión pública. En <a href="/transparencia/#validacion">Transparencia</a> explicamos cómo se validan los cálculos.</p></details>
+        <details class="q"><summary>Hoy llevo todo en Excel, ¿me sirven?</summary><p>Están pensadas también para usted. NominaCore ya intercambia datos con Excel y ContaCore entrega sus reportes en ese formato.</p></details>
         <details class="q"><summary>¿Necesito Odoo u otro programa?</summary><p>No. Son aplicaciones independientes: cada una funciona sola.</p></details>
         <details class="q"><summary>¿Puede un despacho o un consultor ofrecer servicios con ellas?</summary><p>Sí. La licencia permite el uso comercial. Quien distribuya las aplicaciones, o preste por internet una versión modificada, debe compartir también el código.</p></details>
         <details class="q"><summary>¿Quién está detrás?</summary><p>CoreApps es una iniciativa impulsada y patrocinada por <a href={nexus('faq')}>Nexus Core</a>, consultoría mexicana de procesos y ERP. En <a href="/iniciativa/">La iniciativa</a> explicamos cómo se sostiene y cómo se decide.</p></details>

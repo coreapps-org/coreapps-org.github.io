@@ -12,8 +12,8 @@ const planned = a.status === 'planeada';
       <h1>{a.name}</h1>
       <p class="lead"><slot /></p>
       <p class="actions">
-        <a class="btn light" href={planned ? contact(id) : '/participar/#piloto'}>{planned ? 'Decirnos qué necesita' : 'Participar en las pruebas'}</a>
-        <a class="btn ghost" href="/hoja-de-ruta/">Ver la hoja de ruta</a>
+        <a class="btn light" href={planned ? contact(id) : '/participar/#piloto'}>{planned ? 'Decirnos qué necesita' : 'Ser usuario piloto'}</a>
+        <a class="btn ghost" href="/roadmap/">Ver el roadmap</a>
       </p>
     </div>
   </div>

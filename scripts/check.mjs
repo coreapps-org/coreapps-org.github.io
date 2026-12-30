@@ -5,10 +5,13 @@ import { join } from 'node:path';
 const root = 'dist';
 const pages = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => f.replaceAll('\\', '/'));
 const html = new Map(pages.map((f) => [`/${f.replace(/index\.html$/, '')}`, readFileSync(join(root, f), 'utf8')]));
+// Las redirecciones (direcciones anteriores) no son páginas: sólo cuentan como destino válido.
+const redirects = new Set([...html].filter(([, t]) => t.includes('http-equiv="refresh"')).map(([u]) => u));
 const site = html.get('/').match(/rel="canonical" href="(https:\/\/[^/]+)/)[1];
 const errors = [], titles = new Map(), descriptions = new Map();
 
 for (const [url, text] of html) {
+  if (redirects.has(url)) continue;
   const fail = (m) => errors.push(`${url}: ${m}`);
   const targets = [...text.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
   for (const m of text.matchAll(/\ssrcset="([^"]*)"/g)) targets.push(...m[1].split(',').map((s) => s.trim().split(' ')[0]));
@@ -34,4 +37,4 @@ for (const [url, text] of html) {
 const rss = readFileSync(join(root, 'rss.xml'), 'utf8');
 for (const [, l] of rss.matchAll(/<link>(.*?)<\/link>/g)) if (!html.has(l.replace(site, ''))) errors.push(`rss.xml: no existe ${l}`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`${html.size} páginas revisadas, sin problemas`);
+console.log(`${html.size - redirects.size} páginas revisadas, sin problemas`);

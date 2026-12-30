@@ -1,5 +1,5 @@
-/** Estado real de cada aplicación. «disponible»: con código público y una versión que se puede instalar. */
-export type Status = 'disponible' | 'desarrollo' | 'planeada';
+/** Estado real de cada aplicación. «estable»: validada, con la publicación en preparación. «disponible»: con código público y una versión que se puede instalar. */
+export type Status = 'disponible' | 'estable' | 'planeada';
 
 export interface App {
   id: string; name: string; area: string; url: string; color: string;
@@ -22,7 +22,7 @@ export interface App {
 export const all: App[] = [
   {
     id: 'nominacore', name: 'NominaCore', area: 'Nómina', url: '/nomina/', color: '#1249d1',
-    status: 'desarrollo', version: '0.108',
+    status: 'estable', version: '0.108',
     lead: 'Calcula, timbra y explica la nómina de una empresa mexicana.',
     problem: 'Calcular la nómina en hojas de Excel que sólo entiende quien las hizo, o en un programa que da el importe sin decir de dónde salió.',
     audience: 'Empresas con trabajadores, noministas y despachos que llevan la nómina de varios clientes.',
@@ -32,7 +32,7 @@ export const all: App[] = [
   },
   {
     id: 'contacore', name: 'ContaCore', area: 'Contabilidad', url: '/contabilidad/', color: '#113b2f',
-    status: 'desarrollo', version: '0.17',
+    status: 'estable', version: '0.17',
     lead: 'Lleva la contabilidad del mes, de los CFDI a la declaración.',
     problem: 'Llegar a la fecha de la declaración sin saber qué facturas, movimientos del banco o pólizas faltan por registrar.',
     audience: 'Contadores, despachos y empresas que llevan su propia contabilidad.',
@@ -70,8 +70,8 @@ export const LICENSE = 'AGPL 3.0 o posterior';
 export const app = (id: string) => all.find((a) => a.id === id)!;
 export const byStatus = (s: Status) => all.filter((a) => a.status === s);
 export const statusText = (a: App) =>
-  a.status === 'planeada' ? 'Planeada, sin desarrollo ni fecha'
+  a.status === 'planeada' ? 'Planeada'
   : a.status === 'disponible' ? `Disponible, versión ${a.version}`
-  : `En desarrollo, ${a.version} sin publicar`;
+  : `Estable, versión ${a.version}. Publicación en preparación`;
 /** «A, B y C» */
 export const names = (l: App[]) => new Intl.ListFormat('es').format(l.map((a) => a.name));

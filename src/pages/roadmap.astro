@@ -1,21 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
-import { channels } from '../config';
 import { app, byStatus, names } from '../apps';
-const pending = channels.filter((c) => !c.url);
 const ready = byStatus('disponible');
 const plan = [
   ['nominacore', ['Cálculo ordinario, especial y anual', 'Timbrado, cancelación y sustitución', 'Archivos para IDSE y SUA'], ['Preparar el código para publicarlo', 'Manual de usuario'], ['Primera versión con instaladores', 'Recibir cambios de la comunidad']],
-  ['contacore', ['Pólizas desde los CFDI, bancos y activos', 'IVA, ISR, DIOT y contabilidad electrónica', 'Varios usuarios en red'], ['Revisión con un contador', 'Pruebas con datos reales de una empresa'], ['Un mes en paralelo con otro sistema, con las mismas cifras', 'Versión 1.0']],
+  ['contacore', ['Pólizas desde los CFDI, bancos y activos', 'IVA, ISR, DIOT y contabilidad electrónica', 'Varios usuarios en red'], ['Preparar el código para publicarlo', 'Guía de uso'], ['Primera versión con instaladores', 'Recibir cambios de la comunidad']],
 ] as const;
 ---
-<Base title="Hoja de ruta" description="Qué aplicaciones de CoreApps están disponibles, en desarrollo o planeadas, y cuáles son los próximos objetivos de la iniciativa.">
+<Base title="Roadmap" description="Qué aplicaciones de CoreApps están disponibles, estables o planeadas, y cuáles son los próximos objetivos de la iniciativa.">
   <section class="band">
     <div class="wrap">
-      <h1>Hoja de ruta</h1>
-      <p class="lead">Primero, que {names(byStatus('desarrollo'))} sean confiables y se usen. Después, las demás. No damos fechas: una versión sale cuando sus cifras se comprobaron.</p>
-      <nav class="jump" aria-label="En esta página"><a href="#disponibles">Disponibles</a><a href="#desarrollo">En desarrollo</a><a href="#planeadas">Planeadas</a><a href="#objetivos">Próximos objetivos</a></nav>
+      <h1>Roadmap</h1>
+      <p class="lead">{names(byStatus('estable'))} ya son estables y están validadas. Lo que sigue es publicarlas; después, las demás aplicaciones de la familia.</p>
+      <nav class="jump" aria-label="En esta página"><a href="#disponibles">Disponibles</a><a href="#estables">Estables</a><a href="#planeadas">Planeadas</a><a href="#objetivos">Próximos objetivos</a></nav>
     </div>
   </section>
   <section class="band" id="disponibles" style="padding-top:0">
@@ -23,24 +21,24 @@ const plan = [
       <h2>Disponibles</h2>
       {ready.length > 0
         ? <div class="applist">{ready.map((a) => <AppCard a={a} />)}</div>
-        : <p>Ninguna todavía. Una aplicación pasa aquí cuando su código es público y tiene una versión que se puede instalar.</p>}
+        : <p>{names(byStatus('estable'))} serán las primeras. Una aplicación pasa aquí cuando su código es público y sus instaladores se pueden descargar.</p>}
     </div>
   </section>
-  <section class="band" id="desarrollo" style="padding-top:0">
+  <section class="band" id="estables" style="padding-top:0">
     <div class="wrap">
-      <h2>En desarrollo</h2>
+      <h2>Estables, por publicarse</h2>
       {plan.map(([id, ...cols]) => { const a = app(id); return (
         <div class="plan" style={`--app:${a.color}`}>
-          <h3><a href={a.url}>{a.name}</a> <span>{a.version}, sin publicar</span></h3>
+          <h3><a href={a.url}>{a.name}</a> <span>versión {a.version}</span></h3>
           <ol class="track">{cols.map((c, i) => <li><h4>{['Hecho', 'Ahora', 'Después'][i]}</h4><ul>{c.map((t) => <li>{t}</li>)}</ul></li>)}</ol>
         </div>); })}
-      <p class="after">«Hecho» quiere decir que funciona y tiene pruebas, no que un contador ya lo haya validado. <a href="/transparencia/#madurez">Ver el estado de madurez</a>.</p>
+      <p class="after">«Hecho» quiere decir que funciona, tiene pruebas y está validado. <a href="/transparencia/#validacion">Cómo se validan los cálculos</a>.</p>
     </div>
   </section>
   <section class="band mist" id="planeadas">
     <div class="wrap">
       <h2>Planeadas</h2>
-      <p>Todavía sin desarrollo. Empezarán cuando nómina y contabilidad estén en uso, y el orden dependerá de lo que más haga falta.</p>
+      <p>Son las siguientes, después de publicar nómina y contabilidad. El orden dependerá de lo que más haga falta.</p>
       <div class="rows icons">{byStatus('planeada').map((p) => <div><img src={`/img/${p.id}-logo.webp`} alt="" width="72" height="72" /><h3><a href={p.url}>{p.name}</a></h3><p><strong>{p.area}.</strong> {p.scope}</p></div>)}</div>
       <p class="actions"><a class="btn line" href="/participar/">Decirnos cuál necesita</a></p>
     </div>
@@ -49,10 +47,10 @@ const plan = [
     <div class="wrap">
       <h2>Próximos objetivos de la iniciativa</h2>
       <div class="rows">
-        <div><h3>Validar con quien sabe</h3><p>Que contadores y noministas revisen los criterios de cálculo, y que empresas piloto comparen los resultados con los suyos.</p></div>
+        <div><h3>Sumar a quien sabe</h3><p>Que contadores, noministas y empresas piloto aporten casos y experiencia para seguir ampliando las aplicaciones.</p></div>
         <div><h3>Publicar el código</h3><p>Cada repositorio se abrirá cuando la aplicación tenga instrucciones para compilarla, una forma de reportar problemas de seguridad y su primera versión instalable.</p></div>
         <div><h3>Documentar</h3><p>Guías de uso para quien nunca ha llevado estas tareas en un sistema, y la explicación de cómo se prueban los cálculos.</p></div>
-        <div><h3>Abrir la conversación</h3><p>Reportes de errores, propuestas y preguntas en público, y reglas escritas para aceptar cambios y tomar decisiones.{pending.length > 0 && ` Canales por abrir: ${new Intl.ListFormat('es').format(pending.map((c) => c.name))}.`}</p></div>
+        <div><h3>Abrir la conversación</h3><p>Reportes de errores, propuestas y preguntas en público, y reglas escritas para aceptar cambios y tomar decisiones.</p></div>
       </div>
     </div>
   </section>

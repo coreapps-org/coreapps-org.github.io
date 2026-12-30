@@ -7,7 +7,7 @@ import { SITE, indexable, PLAUSIBLE_SRC, GITHUB, nexus, contact, SLOGAN } from '
 const { title, description, post, noindex = !indexable } = Astro.props;
 const path = Astro.url.pathname;
 const full = path === '/' ? title : `${title} | CoreApps`;
-const nav = [['/aplicaciones/', 'Aplicaciones'], ['/hoja-de-ruta/', 'Hoja de ruta'], ['/participar/', 'Participar'], ['/transparencia/', 'Transparencia'], ['/novedades/', 'Novedades'], ['/soporte/', 'Soporte'], ['/iniciativa/', 'La iniciativa']];
+const nav = [['/aplicaciones/', 'Aplicaciones'], ['/roadmap/', 'Roadmap'], ['/participar/', 'Participar'], ['/transparencia/', 'Transparencia'], ['/novedades/', 'Novedades'], ['/soporte/', 'Soporte'], ['/iniciativa/', 'La iniciativa']];
 const inApps = all.some((a) => a.url === path);
 const current = (u: string) => (u === path ? 'page' : (u === '/aplicaciones/' && inApps) || (u === '/novedades/' && path.startsWith(u)) ? 'true' : undefined);
 ---
@@ -60,7 +60,7 @@ const current = (u: string) => (u === path ? 'page' : (u === '/aplicaciones/' &&
     <footer class="foot">
       <div class="wrap cols">
         <div><p class="foot-lead">{SLOGAN}.</p><p>Iniciativa patrocinada por <a href={nexus('pie')}>Nexus Core</a>.</p></div>
-        <div><h2>Aplicaciones</h2>{all.map((a) => <a href={a.url}>{a.name}</a>)}<a href="/hoja-de-ruta/">Hoja de ruta</a></div>
+        <div><h2>Aplicaciones</h2>{all.map((a) => <a href={a.url}>{a.name}</a>)}<a href="/roadmap/">Roadmap</a></div>
         <div><h2>Comunidad</h2><a href="/participar/">Participar</a><a href="/participar/#piloto">Usuarios piloto</a><a href="/novedades/">Novedades</a><a href="/rss.xml">RSS</a><a href={GITHUB}>GitHub</a><a href="/soporte/">Soporte</a></div>
         <div><h2>La iniciativa</h2><a href="/iniciativa/">Quiénes somos</a><a href="/transparencia/">Transparencia</a><a href="/iniciativa/#licencias">Licencias y marca</a><a href="/privacidad/">Privacidad</a><a href={contact('pie')}>Contacto</a></div>
       </div>

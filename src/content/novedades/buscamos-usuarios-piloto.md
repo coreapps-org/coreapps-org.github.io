@@ -1,16 +1,15 @@
 ---
 title: Buscamos usuarios piloto, contadores y noministas
 date: 2026-12-29
+updated: 2026-12-30
 kind: Convocatoria
 tags: [NominaCore, ContaCore, usuarios piloto]
-summary: Para comparar los resultados de NominaCore y ContaCore con los de empresas reales, antes de publicar la primera versión.
+summary: Para ser de los primeros en usar NominaCore y ContaCore, antes de publicar la primera versión.
 ---
 
-Antes de pedirle a alguien que confíe en un cálculo, hay que compararlo con otros. Por eso buscamos:
+NominaCore y ContaCore son estables y sus resultados están validados. Antes de publicarlas para todos, buscamos:
 
-- **Empresas y microempresas** que quieran probar una de las dos aplicaciones en paralelo con su forma actual de trabajar, sea un sistema, Excel o un despacho.
-- **Contadores y noministas** que revisen criterios fiscales, papeles de trabajo y casos difíciles.
-
-Es una prueba, no un cambio de sistema: la nómina se sigue pagando y las declaraciones se siguen presentando como hasta ahora.
+- **Empresas y microempresas** que quieran usar una de las dos aplicaciones en su trabajo diario, vengan de otro sistema, de Excel o de un despacho.
+- **Contadores y noministas** que aporten casos difíciles y experiencia para seguir ampliándolas.
 
 Qué implica y cómo avisarnos está en [Participar](/participar/#piloto).

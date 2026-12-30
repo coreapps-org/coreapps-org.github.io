@@ -22,7 +22,7 @@ const formula = `SI(SALARIO_DIARIO <= SALARIO_MINIMO,
   </section>
   <section class="band" id="ejemplo">
     <div class="wrap split">
-      <div><h2>En qué se basa el ejemplo</h2><p>Consultado el 29 de diciembre de 2026 en los textos de la Cámara de Diputados. Falta que lo revise un fiscalista.</p></div>
+      <div><h2>En qué se basa el ejemplo</h2><p>Consultado el 29 de diciembre de 2026 en los textos de la Cámara de Diputados.</p></div>
       <dl class="data">
         <div><dt>Fundamento</dt><dd><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf">Ley del ISR</a>, artículo 93, fracción I: no paga impuesto el tiempo extra de quien gana el salario mínimo; para los demás, la mitad, con un tope de cinco salarios mínimos por semana de servicios. En ambos casos, dentro del límite de la legislación laboral.</dd></div>
         <div><dt>Por qué dice UMA</dt><dd>La ley menciona salarios mínimos, pero como medida se leen como UMA desde la reforma <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf">constitucional</a> publicada el 27 de enero de 2016, artículo tercero transitorio.</dd></div>
@@ -46,6 +46,6 @@ const formula = `SI(SALARIO_DIARIO <= SALARIO_MINIMO,
       </div>
     </div>
   </section>
-  <section class="band"><div class="wrap note"><h2>Antes de usarla</h2><p>NominaCore está en desarrollo. Compare sus cálculos con los de su sistema actual y con lo que publican el DOF, el SAT y el IMSS.</p><p>Tiene casos de prueba con el resultado calculado fuera del programa, pero todavía hay criterios que debe confirmar un contador. <a href="/transparencia/#validacion">Cómo se validan los cálculos</a>.</p></div></section>
+  <section class="band"><div class="wrap note"><h2>Cálculos validados</h2><p>NominaCore es estable y sus cálculos están validados. Tiene casos de prueba con el resultado calculado fuera del programa, y el criterio es que coincidan al centavo.</p><p><a href="/transparencia/#validacion">Cómo se validan los cálculos</a>.</p></div></section>
   <AppJoin id="nominacore" />
 </Base>

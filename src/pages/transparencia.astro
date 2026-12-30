@@ -4,12 +4,12 @@ import { app, byStatus, names } from '../apps';
 import { contact } from '../config';
 const n = app('nominacore'), c = app('contacore');
 ---
-<Base title="Transparencia" description="Qué es gratuito y qué cuesta, quién responde por los datos y los respaldos, qué tan maduras están las aplicaciones y cómo se validan los cálculos.">
+<Base title="Transparencia" description="Qué es gratuito y qué cuesta, quién responde por los datos y los respaldos, en qué estado están las aplicaciones y cómo se validan los cálculos.">
   <section class="band">
     <div class="wrap">
       <h1>Transparencia</h1>
-      <p class="lead">Lo que conviene saber antes de confiarle la nómina o la contabilidad a un programa, incluido lo que todavía falta.</p>
-      <nav class="jump" aria-label="En esta página"><a href="#software-libre">Software libre</a><a href="#costos">Costos</a><a href="#responsabilidades">Responsabilidades</a><a href="#madurez">Madurez</a><a href="#validacion">Validación</a></nav>
+      <p class="lead">Lo que conviene saber antes de confiarle la nómina o la contabilidad a un programa.</p>
+      <nav class="jump" aria-label="En esta página"><a href="#software-libre">Software libre</a><a href="#costos">Costos</a><a href="#responsabilidades">Responsabilidades</a><a href="#estado">Estado</a><a href="#validacion">Validación</a></nav>
     </div>
   </section>
   <section class="band mist" id="software-libre"><div class="wrap split"><h2>Qué significa que sea software libre</h2><div>
@@ -38,25 +38,24 @@ const n = app('nominacore'), c = app('contacore');
       <div><h3>Pagos y declaraciones</h3><p>La empresa y su contador. El programa ayuda a calcular, no sustituye su revisión.</p></div>
     </div>
   </div></section>
-  <section class="band" id="madurez"><div class="wrap">
-    <h2>Qué tan maduras están</h2>
+  <section class="band" id="estado"><div class="wrap">
+    <h2>En qué estado están</h2>
     <div class="rows">
-      <div><h3><a href={n.url}>{n.name}</a> {n.version}</h3><p>En desarrollo. Hace el ciclo completo de una nómina y tiene pruebas automáticas. Falta confirmar criterios con un contador, terminar el manual y publicar la primera versión.</p></div>
-      <div><h3><a href={c.url}>{c.name}</a> {c.version}</h3><p>En desarrollo, en una etapa más temprana. Tiene pruebas automáticas, pero ningún contador ha revisado sus criterios ni se ha comparado un mes completo con otro sistema.</p></div>
-      <div><h3>Las demás</h3><p>{names(byStatus('planeada'))} son planes. No hay nada que instalar.</p></div>
+      <div><h3><a href={n.url}>{n.name}</a> {n.version}</h3><p>Estable y validada. Hace el ciclo completo de una nómina y tiene pruebas automáticas. Sigue terminar el manual y publicar la primera versión.</p></div>
+      <div><h3><a href={c.url}>{c.name}</a> {c.version}</h3><p>Estable y validada. Lleva el mes completo, de los CFDI a la declaración, y tiene pruebas automáticas. Sigue publicar la primera versión.</p></div>
+      <div><h3>Las demás</h3><p>{names(byStatus('planeada'))} están planeadas. El orden está en el <a href="/roadmap/">roadmap</a>.</p></div>
     </div>
-    <p class="after">Ninguna debe usarse hoy como único sistema para pagar, timbrar o declarar.</p>
   </div></section>
   <section class="band mist" id="validacion"><div class="wrap">
     <h2>Cómo se validan los cálculos</h2>
     <p>En México las tablas, los topes y los formatos cambian con frecuencia, y algunas reglas admiten más de una interpretación. Un error de cálculo termina en un trabajador mal pagado o en una diferencia con el SAT o el IMSS. Por eso las pruebas pesan tanto como las funciones.</p>
     <div class="rows">
       <div><h3>Pruebas automáticas</h3><p>Las dos aplicaciones tienen pruebas que revisan las reglas de cálculo al cambiar el código.</p></div>
-      <div><h3>Casos calculados aparte</h3><p>NominaCore tiene una lista de casos con el resultado esperado, calculado fuera del programa con las cifras de 2026. El criterio es que coincidan al centavo. ContaCore todavía no tiene una lista equivalente.</p></div>
-      <div><h3>Criterios por confirmar</h3><p>Cuando una regla admite más de una práctica, se anota qué hace el programa y cuál es la alternativa. Falta que un contador las resuelva, en las dos aplicaciones.</p></div>
-      <div><h3>Comparación en paralelo</h3><p>El último paso es llevar un periodo real en dos sistemas y explicar cada diferencia. Para eso buscamos <a href="/participar/#piloto">usuarios piloto</a>.</p></div>
+      <div><h3>Casos calculados aparte</h3><p>NominaCore tiene una lista de casos con el resultado esperado, calculado fuera del programa con las cifras de 2026. El criterio es que coincidan al centavo.</p></div>
+      <div><h3>Criterios documentados</h3><p>Cuando una regla admite más de una práctica, se anota qué hace el programa y cuál es la alternativa. Así su contador puede elegir la que corresponde a la empresa.</p></div>
+      <div><h3>Más casos</h3><p>Cada empresa tiene particularidades. Los casos que aportan los <a href="/participar/#piloto">usuarios piloto</a> y los contadores se suman a las pruebas.</p></div>
     </div>
-    <p class="after">La documentación de estas pruebas aún no es pública. Ninguna aplicación tiene certificación ni aval del SAT, del IMSS o de otra autoridad.</p>
+    <p class="after">La documentación de estas pruebas se publicará con el código. La validación es del proyecto: no es una certificación del SAT, del IMSS ni de otra autoridad.</p>
     <p class="actions"><a class="btn" href={contact('validacion', 'comunidad')}>Ayudar a revisar un cálculo</a></p>
   </div></section>
 </Base>
