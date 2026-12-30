@@ -24,7 +24,7 @@ const plan = [
     <div class="wrap">
       <h2>Las que siguen</h2>
       <p>Están planeadas, todavía sin desarrollo. Empezarán cuando nómina y contabilidad estén en uso, y el orden dependerá de lo que más haga falta.</p>
-      <div class="rows">{planned.map((p) => <div><h3>{p.name}</h3><p><strong>{p.area}.</strong> {p.lead}</p></div>)}</div>
+      <div class="rows icons">{planned.map((p) => <div><img src={`/img/${p.id}-logo.png`} alt="" width="72" height="72" /><h3>{p.name}</h3><p><strong>{p.area}.</strong> {p.lead}</p></div>)}</div>
       <p class="actions"><a class="btn line" href="/participar/">Decirnos cuál necesita</a></p>
     </div>
   </section>

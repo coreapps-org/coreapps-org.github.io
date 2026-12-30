@@ -16,7 +16,7 @@ export const app = (id: string) => apps.find((a) => a.id === id)!;
 
 /** Planeadas: sin desarrollo ni fecha. */
 export const planned = [
-  { name: 'InventarioCore', area: 'Control de almacén', lead: 'Existencias, entradas, salidas y conteos, en uno o varios almacenes.' },
-  { name: 'ComercialCore', area: 'Comercial', lead: 'Clientes, productos, facturas, recibos de pago y cobranza.' },
-  { name: 'POSCore', area: 'Punto de venta', lead: 'Venta de mostrador, tickets y cortes de caja para comercios.' },
+  { id: 'inventariocore', name: 'InventarioCore', area: 'Control de almacén', lead: 'Existencias, entradas, salidas y conteos, en uno o varios almacenes.' },
+  { id: 'comercialcore', name: 'ComercialCore', area: 'Comercial', lead: 'Clientes, productos, facturas, recibos de pago y cobranza.' },
+  { id: 'poscore', name: 'POSCore', area: 'Punto de venta', lead: 'Venta de mostrador, tickets y cortes de caja para comercios.' },
 ];

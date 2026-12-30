@@ -16,7 +16,7 @@ import { apps, planned } from '../apps';
     <div class="wrap">
       <h2>Las que siguen</h2>
       <p>Planeadas, todavía sin desarrollo ni fecha. Si su empresa necesita alguna, <a href="/participar/">cuéntenos</a>.</p>
-      <div class="rows">{planned.map((p) => <div><h3>{p.name}</h3><p><strong>{p.area}.</strong> {p.lead}</p></div>)}</div>
+      <div class="rows icons">{planned.map((p) => <div><img src={`/img/${p.id}-logo.png`} alt="" width="72" height="72" /><h3>{p.name}</h3><p><strong>{p.area}.</strong> {p.lead}</p></div>)}</div>
     </div>
   </section>
 </Base>

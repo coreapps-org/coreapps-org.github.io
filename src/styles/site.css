@@ -43,6 +43,7 @@ section.band{padding:5rem 0}
 .rows{border-top:2px solid var(--ink);margin:2rem 0 0;max-width:none;padding:0;list-style:none}
 .rows>*{display:grid;grid-template-columns:minmax(11rem,1fr) 2.4fr;gap:.3rem 2.5rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
 .rows h3,.rows p{margin:0}
+.rows.icons>*{grid-template-columns:72px minmax(11rem,1fr) 2.4fr;align-items:center}
 
 .applist{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
 .appcard{display:block;color:#fff;background:var(--app);text-decoration:none;--rise:3.6rem;clip-path:var(--slope);padding:6.2rem 2.2rem 2.2rem}
@@ -95,6 +96,7 @@ details.q p{margin:.7rem 0 0}
   .hero .door{max-width:300px;margin-left:auto}
   section.band{padding:3.5rem 0}
   .rows>*{grid-template-columns:1fr}
+  .rows.icons>*{grid-template-columns:56px 1fr;column-gap:1.1rem}.rows.icons img{grid-row:span 2}
   .track>li:nth-child(n){min-height:0;border-bottom:1px solid var(--line)}
   .sponsor img{width:150px}
   pre{font-size:.8rem;padding:1.1rem}
