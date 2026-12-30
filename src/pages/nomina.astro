@@ -1,7 +1,8 @@
 ---
-import Sponsor from '../components/Sponsor.astro';
 import Base from '../layouts/Base.astro';
 import AppHead from '../components/AppHead.astro';
+import AppWhy from '../components/AppWhy.astro';
+import AppJoin from '../components/AppJoin.astro';
 import Shot from '../components/Shot.astro';
 import { app } from '../apps';
 const formula = `SI(SALARIO_DIARIO <= SALARIO_MINIMO,
@@ -12,10 +13,11 @@ const formula = `SI(SALARIO_DIARIO <= SALARIO_MINIMO,
 <Base title="NominaCore: nómina de código abierto para México" description="Calcula ISR, IMSS e INFONAVIT, timbra CFDI de nómina y genera los archivos para IDSE y SUA. Cada importe es una fórmula que se puede leer y auditar.">
   <AppHead id="nominacore">Calcula, timbra y explica la nómina. Cada percepción y cada deducción es una fórmula que se puede leer, cambiar y auditar.</AppHead>
   <section class="band"><div class="wrap"><Shot id="nominacore" alt={app('nominacore').shot} /></div></section>
+  <AppWhy id="nominacore" />
   <section class="band mist">
     <div class="wrap two">
       <div><h2>Una nómina que se puede explicar</h2><p>Cuando un trabajador pregunta por qué le descontaron, la respuesta está en el sistema. Las fórmulas están en español y cada empresa puede ajustarlas.</p><p>Las tablas de ISR, IMSS, UMA y salarios mínimos llevan su vigencia, para calcular cada periodo con la ley que le toca.</p></div>
-      <figure class="shot"><pre><code>{formula}</code></pre><figcaption>Ejemplo: parte exenta de las horas extra.</figcaption></figure>
+      <figure class="shot"><pre tabindex="0" role="region" aria-label="Fórmula de ejemplo"><code>{formula}</code></pre><figcaption>Ejemplo: parte exenta de las horas extra.</figcaption></figure>
     </div>
   </section>
   <section class="band">
@@ -31,6 +33,6 @@ const formula = `SI(SALARIO_DIARIO <= SALARIO_MINIMO,
       </div>
     </div>
   </section>
-  <section class="band"><div class="wrap note"><h2>Antes de usarla</h2><p>NominaCore está en desarrollo. Compare sus cálculos con los de su sistema actual y con lo que publican el DOF, el SAT y el IMSS.</p></div></section>
-  <Sponsor from="soporte-nominacore" app="NominaCore" />
+  <section class="band"><div class="wrap note"><h2>Antes de usarla</h2><p>NominaCore está en desarrollo. Compare sus cálculos con los de su sistema actual y con lo que publican el DOF, el SAT y el IMSS.</p><p>Tiene casos de prueba con el resultado calculado fuera del programa, pero todavía hay criterios que debe confirmar un contador. <a href="/transparencia/#validacion">Cómo se validan los cálculos</a>.</p></div></section>
+  <AppJoin id="nominacore" />
 </Base>

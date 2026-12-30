@@ -1,17 +1,15 @@
 ---
 import { nexus, contact } from '../config';
-const { from, app } = Astro.props;
+const { from } = Astro.props;
 ---
 <section class="band mist">
   <div class="wrap sponsor">
     <a href={nexus(from)}><img src="/img/nexuscore.svg" alt="Nexus Core" width="220" /></a>
     <div>
-      <h2>{app ? `Soporte comercial para ${app}` : 'Nexus Core, patrocinador de CoreApps'}</h2>
-      <p>{app
-        ? <>Nexus Core patrocina CoreApps y desarrolla {app}. También ofrece soporte comercial: puesta en marcha, capacitación, integración con otros sistemas y atención a su equipo.</>
-        : <>Consultoría mexicana de procesos y ERP. Patrocina la iniciativa, desarrolla sus primeras aplicaciones y ofrece soporte comercial a las empresas que quieran acompañamiento.</>}</p>
-      <p>Contratarlo es opcional: las aplicaciones son las mismas con o sin soporte.</p>
-      <p class="actions"><a class="btn" href={contact(from)}>Solicitar soporte comercial</a><a class="btn line" href="/soporte/">Ver las opciones de soporte</a></p>
+      <h2>Soporte comercial</h2>
+      <p>Nexus Core, patrocinador de CoreApps, ofrece puesta en marcha, capacitación, integración con otros sistemas y atención a su equipo.</p>
+      <p>Las aplicaciones son las mismas con o sin este servicio.</p>
+      <p class="actions"><a class="btn" href={contact(from)}>Solicitar soporte comercial</a></p>
     </div>
   </div>
 </section>

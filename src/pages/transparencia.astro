@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { app } from '../apps';
+import { contact } from '../config';
+const n = app('nominacore'), c = app('contacore');
+---
+<Base title="Transparencia" description="Qué es gratuito y qué cuesta, quién responde por los datos y los respaldos, qué tan maduras están las aplicaciones y cómo se validan los cálculos.">
+  <section class="band">
+    <div class="wrap">
+      <h1>Transparencia</h1>
+      <p class="lead">Lo que conviene saber antes de confiarle la nómina o la contabilidad a un programa, incluido lo que todavía falta.</p>
+      <nav class="jump" aria-label="En esta página"><a href="#software-libre">Software libre</a><a href="#costos">Costos</a><a href="#responsabilidades">Responsabilidades</a><a href="#madurez">Madurez</a><a href="#validacion">Validación</a></nav>
+    </div>
+  </section>
+  <section class="band mist" id="software-libre"><div class="wrap split"><h2>Qué significa que sea software libre</h2><div>
+    <p>Que puede usarlo para lo que quiera, ver cómo funciona, cambiarlo y compartirlo, con cambios o sin ellos. Nadie tiene que darle permiso ni puede retirárselo mientras cumpla la licencia.</p>
+    <p>No significa que alguien esté obligado a atenderlo ni que el programa venga con garantía. Eso se acuerda aparte, con quien usted elija. En <a href="/iniciativa/#licencias">Licencias y marca</a> está el detalle.</p>
+  </div></div></section>
+  <section class="band" id="costos"><div class="wrap">
+    <h2>Qué es gratuito y qué puede costar</h2>
+    <div class="two lists">
+      <div><h3>Sin costo</h3><ul><li>Las aplicaciones completas, sin límite de usuarios ni de empresas por licencia</li><li>Las actualizaciones que publique el proyecto</li><li>El código fuente y la documentación, cuando se publiquen</li><li>La ayuda de la comunidad, sin tiempo de respuesta garantizado</li></ul></div>
+      <div><h3>Puede tener un costo</h3><ul><li>El timbrado, que cobra cada PAC</li><li>El equipo o el servidor donde se instale</li><li>El trabajo de su contador</li><li>La instalación, capacitación, adaptación o soporte, si decide contratarlos</li></ul></div>
+    </div>
+    <p>No hay una edición recortada y otra de pago. Las aplicaciones son las mismas con servicios contratados o sin ellos.</p>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap split"><h2>Cómo se sostiene</h2><div>
+    <p>Nexus Core impulsa y patrocina CoreApps: pone el desarrollo inicial y busca sostenerlo con servicios profesionales para las empresas que quieran contratarlos. Otros proveedores pueden ofrecer los mismos servicios.</p>
+    <p>La relación entre ambos, y quién decide, está en <a href="/iniciativa/#patrocinador">La iniciativa</a>.</p>
+  </div></div></section>
+  <section class="band mist" id="responsabilidades"><div class="wrap">
+    <h2>Quién responde por qué</h2>
+    <p>CoreApps publica programas; no aloja la información de las empresas. Quien instala una aplicación decide dónde vive y quién la cuida.</p>
+    <div class="rows">
+      <div><h3>Alojamiento</h3><p>La empresa, en su equipo o en su servidor, o el proveedor que contrate.</p></div>
+      <div><h3>Mantenimiento</h3><p>El proyecto prepara las versiones nuevas. Instalarlas, y cuidar el equipo, los accesos y la red, le toca a la empresa o a su proveedor.</p></div>
+      <div><h3>Respaldos</h3><p>La empresa o su proveedor. Aunque la aplicación haga respaldos automáticos, guarde una copia en otro lugar y compruebe de vez en cuando que se puede restaurar.</p></div>
+      <div><h3>Pagos y declaraciones</h3><p>La empresa y su contador. El programa ayuda a calcular, no sustituye su revisión.</p></div>
+    </div>
+  </div></section>
+  <section class="band" id="madurez"><div class="wrap">
+    <h2>Qué tan maduras están</h2>
+    <div class="rows">
+      <div><h3><a href={n.url}>{n.name}</a> {n.version}</h3><p>En desarrollo. Hace el ciclo completo de una nómina y tiene pruebas automáticas. Falta confirmar criterios con un contador, terminar el manual y publicar la primera versión.</p></div>
+      <div><h3><a href={c.url}>{c.name}</a> {c.version}</h3><p>En desarrollo, en una etapa más temprana. Tiene pruebas automáticas, pero ningún contador ha revisado sus criterios ni se ha comparado un mes completo con otro sistema.</p></div>
+      <div><h3>Las demás</h3><p>InventarioCore, ComercialCore y POSCore son planes. No hay nada que instalar.</p></div>
+    </div>
+    <p class="after">Ninguna debe usarse hoy como único sistema para pagar, timbrar o declarar.</p>
+  </div></section>
+  <section class="band mist" id="validacion"><div class="wrap">
+    <h2>Cómo se validan los cálculos</h2>
+    <p>En México las tablas, los topes y los formatos cambian con frecuencia, y algunas reglas admiten más de una interpretación. Un error de cálculo termina en un trabajador mal pagado o en una diferencia con el SAT o el IMSS. Por eso las pruebas pesan tanto como las funciones.</p>
+    <div class="rows">
+      <div><h3>Pruebas automáticas</h3><p>Las dos aplicaciones tienen pruebas que revisan las reglas de cálculo al cambiar el código.</p></div>
+      <div><h3>Casos calculados aparte</h3><p>NominaCore tiene una lista de casos con el resultado esperado, calculado fuera del programa con las cifras de 2026. El criterio es que coincidan al centavo. ContaCore todavía no tiene una lista equivalente.</p></div>
+      <div><h3>Criterios por confirmar</h3><p>Cuando una regla admite más de una práctica, se anota qué hace el programa y cuál es la alternativa. Falta que un contador las resuelva, en las dos aplicaciones.</p></div>
+      <div><h3>Comparación en paralelo</h3><p>El último paso es llevar un periodo real en dos sistemas y explicar cada diferencia. Para eso buscamos <a href="/participar/#piloto">usuarios piloto</a>.</p></div>
+    </div>
+    <p class="after">La documentación de estas pruebas aún no es pública. Ninguna aplicación tiene certificación ni aval del SAT, del IMSS o de otra autoridad.</p>
+    <p class="actions"><a class="btn" href={contact('validacion')}>Ayudar a revisar un cálculo</a></p>
+  </div></section>
+</Base>

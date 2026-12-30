@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsList from '../../components/NewsList.astro';
+import { news } from '../../news';
+---
+<Base title="Novedades" description="Avances, versiones, convocatorias y contribuciones de CoreApps.">
+  <section class="band">
+    <div class="wrap">
+      <h1>Novedades</h1>
+      <p class="lead">Avances de las aplicaciones, versiones nuevas, convocatorias y lo que aporte la comunidad.</p>
+      <NewsList items={await news()} />
+    </div>
+  </section>
+</Base>

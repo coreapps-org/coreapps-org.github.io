@@ -1,22 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import { apps, planned } from '../apps';
+import AppSheet from '../components/AppSheet.astro';
+import { byStatus } from '../apps';
+const ready = byStatus('disponible');
 ---
-<Base title="Aplicaciones" description="Catálogo de aplicaciones de CoreApps: NominaCore para nómina y ContaCore para contabilidad, con su estado y dónde funcionan.">
+<Base title="Aplicaciones" description="Las cinco aplicaciones de CoreApps, qué problema busca resolver cada una y en qué estado está: nómina, contabilidad, almacén, comercial y punto de venta.">
   <section class="band">
     <div class="wrap">
       <h1>Aplicaciones</h1>
-      <p class="lead">Cada una resuelve una parte de la administración, funciona por separado y guarda sus propios datos. Cuando usa las dos, la póliza de la nómina pasa a la contabilidad.</p>
-      <div class="applist">
-        {apps.map((a) => <a class="appcard" href={a.url} style={`--app:${a.color}`}><img src={`/img/${a.id}-logo.png`} alt="" width="92" height="92" /><h3>{a.name}</h3><p>{a.lead}</p><p>{a.platforms}</p><p>En desarrollo, versión {a.version}</p><span class="go">Conocer {a.name}</span></a>)}
-      </div>
-    </div>
-  </section>
-  <section class="band mist">
-    <div class="wrap">
-      <h2>Las que siguen</h2>
-      <p>Planeadas, todavía sin desarrollo ni fecha. Si su empresa necesita alguna, <a href="/participar/">cuéntenos</a>.</p>
-      <div class="rows icons">{planned.map((p) => <div><img src={`/img/${p.id}-logo.png`} alt="" width="72" height="72" /><h3>{p.name}</h3><p><strong>{p.area}.</strong> {p.lead}</p></div>)}</div>
+      <p class="lead">Una familia de cinco aplicaciones. Cada una resuelve una parte de la administración, funciona por separado y guarda sus propios datos.</p>
+      {ready.length > 0 && <><h2 class="group">Disponibles</h2>{ready.map((a) => <AppSheet a={a} />)}</>}
+      <h2 class="group">En desarrollo</h2>
+      <p>Ya funcionan, pero todavía no se publican ni sustituyen a su sistema actual. Cuando usa las dos, la póliza de la nómina pasa a la contabilidad.</p>
+      {byStatus('desarrollo').map((a) => <AppSheet a={a} />)}
+      <h2 class="group">Planeadas</h2>
+      <p>Todavía sin desarrollo ni fecha. Lo que se describe es la intención, no funciones terminadas. Si su negocio necesita alguna, <a href="/participar/">cuéntenos</a>.</p>
+      {byStatus('planeada').map((a) => <AppSheet a={a} />)}
     </div>
   </section>
 </Base>

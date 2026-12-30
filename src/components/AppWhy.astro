@@ -1,0 +1,10 @@
+---
+import { app } from '../apps';
+const a = app(Astro.props.id);
+---
+<section class="band">
+  <div class="wrap two">
+    <div><h2>Qué busca resolver</h2><p>{a.problem}</p></div>
+    <div><h2>Para quién</h2><p>{a.audience}</p></div>
+  </div>
+</section>

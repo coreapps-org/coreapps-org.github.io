@@ -1,0 +1,11 @@
+---
+import { statusText } from '../apps';
+const { a } = Astro.props;
+---
+<a class="appcard" href={a.url} style={`--app:${a.color}`}>
+  <img src={`/img/${a.id}-logo.webp`} alt="" width="92" height="92" />
+  <h3>{a.name}</h3>
+  <p>{a.lead}</p>
+  <p>{statusText(a)}</p>
+  <span class="go">Conocer {a.name}</span>
+</a>

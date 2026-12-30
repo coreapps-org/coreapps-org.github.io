@@ -1,0 +1,7 @@
+---
+import { day } from '../news';
+const { items, level: H = 'h2' } = Astro.props;
+---
+<div class="rows">
+  {items.map((n) => <article><p><time datetime={n.data.date.toISOString().slice(0, 10)}>{day(n.data.date)}</time><br />{n.data.kind}</p><div><H class="t"><a href={`/novedades/${n.id}/`}>{n.data.title}</a></H><p>{n.data.summary}</p></div></article>)}
+</div>

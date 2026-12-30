@@ -1,0 +1,23 @@
+---
+// Ficha del catálogo: los mismos datos y en el mismo orden para todas las aplicaciones.
+import { statusText } from '../apps';
+const { a } = Astro.props;
+---
+<article class="sheet" style={`--app:${a.color}`}>
+  <div class="tile">
+    <img src={`/img/${a.id}-logo.webp`} alt="" width="92" height="92" />
+    <h3><a href={a.url}>{a.name}</a></h3>
+    <p>{a.area}</p>
+  </div>
+  <div>
+    <p class="lead">{a.lead}</p>
+    <dl class="data">
+      <div><dt>Qué busca resolver</dt><dd>{a.problem}</dd></div>
+      <div><dt>Para quién</dt><dd>{a.audience}</dd></div>
+      {a.difference && <div><dt>Qué la distingue</dt><dd>{a.difference}</dd></div>}
+      {a.scope && <div><dt>Qué se piensa incluir</dt><dd>{a.scope}</dd></div>}
+      <div><dt>Estado</dt><dd>{statusText(a)}</dd></div>
+      <div><dt>Licencia</dt><dd>{a.license ?? 'Por confirmar'}</dd></div>
+    </dl>
+  </div>
+</article>

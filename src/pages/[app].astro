@@ -1,0 +1,22 @@
+---
+// Página de cada aplicación planeada. Cuando una entra en desarrollo se le hace su propio archivo, como nomina.astro.
+import Base from '../layouts/Base.astro';
+import AppHead from '../components/AppHead.astro';
+import AppWhy from '../components/AppWhy.astro';
+import AppJoin from '../components/AppJoin.astro';
+import { byStatus } from '../apps';
+export const getStaticPaths = () => byStatus('planeada').map((a) => ({ params: { app: a.url.replaceAll('/', '') }, props: { a } }));
+const { a } = Astro.props;
+---
+<Base title={`${a.name}: ${a.area.toLowerCase()}`} description={`${a.name} es una aplicación planeada de CoreApps, todavía sin desarrollo. ${a.lead}`}>
+  <AppHead id={a.id}>{a.lead}</AppHead>
+  <AppWhy id={a.id} />
+  <section class="band" style="padding-top:0">
+    <div class="wrap note">
+      <h2>Todavía es un plan</h2>
+      <p>La intención es que incluya: {a.scope!.charAt(0).toLowerCase() + a.scope!.slice(1)} No se ha empezado a desarrollar y no hay fecha.</p>
+      <p>Primero queremos que <a href="/nomina/">NominaCore</a> y <a href="/contabilidad/">ContaCore</a> estén en uso. El orden de lo que sigue dependerá de lo que más haga falta.</p>
+    </div>
+  </section>
+  <AppJoin id={a.id} />
+</Base>
