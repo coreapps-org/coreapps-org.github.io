@@ -5,6 +5,7 @@ import { channels, contact, contactByForm, GITHUB, SITE_REPO } from '../config';
 const dev = byStatus('disponible');
 const open = dev.filter((a) => a.code);
 const talk = channels.find((c) => c.name === 'GitHub Discussions')?.url;
+const docs = `${GITHUB}/.github/blob/main`;
 const community = contact('participar', 'comunidad');
 ---
 <Base title="Participar" description="Entrada a la comunidad de CoreApps: hacer preguntas, reportar errores, proponer funciones, ser usuario piloto, revisar cálculos, documentar o programar.">
@@ -70,8 +71,9 @@ const community = contact('participar', 'comunidad');
       <div>
         {open.length > 0
           ? <p>Ya se puede ver y proponer cambios en {open.map((a, i) => <>{i > 0 && ', '}<a href={a.code}>{a.name}</a></>)}.</p>
-          : <p>Puede colaborar en {names(dev)}: corregir un error, agregar una función o mejorar la documentación.</p>}
+          : <p>Puede colaborar en {names(dev)}: reportar un error, proponer una función o aportar un caso de cálculo.</p>}
         <p>Las dos están escritas en Rust, con interfaz en React. Este sitio está hecho con Astro y su código está en GitHub: puede corregir un texto o mejorar la accesibilidad en <a href={SITE_REPO}>su repositorio</a>.</p>
+        <p>Antes de empezar, lea la <a href={`${docs}/CONTRIBUTING.md`}>guía de contribución</a> y el <a href={`${docs}/CODE_OF_CONDUCT.md`}>código de conducta</a>. Las aplicaciones tendrán además un <a href={`${docs}/CLA.md`}>acuerdo de contribución</a>, hoy en borrador: mientras no esté vigente, no se integra en ellas código externo, pero sí se reciben reportes, ideas y casos de cálculo.</p>
         <p>Si quiere colaborar en las aplicaciones, escríbanos y díganos con qué ha trabajado.</p>
         <p class="actions"><a class="btn" href={contact('codigo', 'comunidad')}>Quiero colaborar en el código</a><a class="btn line" href={GITHUB}>Ver la organización en GitHub</a></p>
       </div>
